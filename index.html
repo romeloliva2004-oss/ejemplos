@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Páginas web para tu negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--ink:light-dark(#111,#eeeae4);--mut:light-dark(#5d5850,#a49d93);--pan:light-dark(#fff,#24211e);--line:light-dark(#d4cfc7,#3a3631);--acc:#c8371e;--wa:#1c8c4e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+header{background:#111;color:#eeeae4;padding:22px 16px 0}
+.w{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(28px,6vw,44px);line-height:1.05;margin:0 0 6px}
+header p{margin:0 0 16px;color:#b9b2a8;max-width:60ch}
+.more a{color:#ffb4a3;font-weight:600}
+nav{display:flex;gap:4px;overflow-x:auto}
+nav a{flex:none;padding:12px 16px;color:#eeeae4;text-decoration:none;font-weight:600;border-radius:10px 10px 0 0}
+nav a.on{background:var(--bg);color:var(--ink)}
+main{padding:20px 16px 40px}
+section{display:none}section.on{display:block}
+h2{font-size:clamp(24px,4.5vw,34px);line-height:1.1;margin:0 0 4px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:65ch}
+.note{font-size:13px;color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.card svg{width:100%;height:110px;background:light-dark(#f3f1ed,#2d2a26);border-radius:10px}
+.card b{font-size:15px}.price{font-weight:700;color:var(--acc)}
+button,.btn{font:inherit;font-weight:600;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid var(--line);background:var(--pan);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.wa{background:var(--wa);border-color:var(--wa);color:#fff;width:100%}
+.wa[aria-disabled=true]{opacity:.45;pointer-events:none}
+input,select{font:inherit;font-size:16px;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid var(--line);background:var(--pan);color:var(--ink);width:100%}
+label{font-size:14px;font-weight:600;display:grid;gap:4px}
+.two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:780px){.two{grid-template-columns:minmax(0,1fr)}}
+.box{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}
+.box h3{margin:0;font-size:19px}
+.row{display:flex;justify-content:space-between;gap:8px;align-items:center;border-bottom:1px solid var(--line);padding:6px 0}
+.qty{display:flex;align-items:center;gap:6px}.qty button{min-height:34px;min-width:34px;padding:0}
+.tot{font-size:22px;font-weight:700;display:flex;justify-content:space-between}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chips button{flex:none}
+.sel{background:#111;color:#fff;border-color:#111}
+:root[data-theme=dark] .sel{background:#eeeae4;color:#111}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .sel{background:#eeeae4;color:#111}}
+.hours{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:8px}
+.hours button:disabled{opacity:.4;text-decoration:line-through;cursor:not-allowed}
+.hours .sel{text-decoration:none}
+.ok{background:light-dark(#e3f3e9,#173322);border:1px solid var(--wa);border-radius:12px;padding:12px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:18px}
+.kpi{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi span{font-size:14px;color:var(--mut)}.kpi strong{display:block;font-size:clamp(24px,4vw,32px);line-height:1.1}
+.kpi.hot strong{color:var(--acc)}
+.bar{display:grid;grid-template-columns:7em minmax(0,1fr) 6.5em;gap:8px;align-items:center;font-size:14px}
+.bar i{display:block;height:22px;background:var(--acc);border-radius:6px}
+.bar em{font-style:normal;text-align:end;font-weight:600}
+.empty{color:var(--mut);font-size:14px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:8px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:14px;color:var(--mut);font-weight:600}
+td input{max-width:110px}
+.low{color:var(--acc);font-weight:700}
+.stock{display:flex;align-items:center;gap:8px}.stock button{min-height:36px;min-width:36px;padding:0}
+pre,.scroll{overflow-x:auto}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:9em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8.5em;margin-inline-start:-9em;color:var(--mut)}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<h1>Páginas web para tu negocio</h1>
+<p>Toca cada pestaña y pruébala como si fueras el cliente o el dueño. Todo funciona de verdad.</p>
+<p class="more">Más ejemplos: <a href="cafe/">Página 3D de cafetería</a> · <a href="menu/">Menú digital con QR</a></p>
+<nav>
+<a href="#catalogo" data-t="catalogo">Catálogo + WhatsApp</a>
+<a href="#citas" data-t="citas">Citas y reservas</a>
+<a href="#inventario" data-t="inventario">Inventario</a>
+<a href="#ventas" data-t="ventas">Ventas y panel</a>
+</nav>
+</div></header>
+
+<main class="w">
+<section id="s-catalogo">
+<h2>Tienda Urbana</h2>
+<p class="lead">Así lo ve el comprador. Toca “Agregar”, llena tus datos y toca el botón verde: se abre WhatsApp con el pedido ya escrito.</p>
+<div class="two">
+<div class="grid" id="prods"></div>
+<div class="box">
+<h3>Tu pedido</h3>
+<div id="cart"></div>
+<div class="tot"><span>Total</span><span id="total">L 0</span></div>
+<label>Tu nombre<input id="cn" autocomplete="name"></label>
+<label>Entrega<select id="ce"><option>Envío a domicilio</option><option>Recoger en tienda</option></select></label>
+<label>Colonia o ciudad<input id="cd"></label>
+<label>WhatsApp de la tienda (pon el tuyo para probar)<input id="cw" inputmode="tel" placeholder="Ej. 50499998888"></label>
+<a class="btn wa" id="cbtn" target="_blank" rel="noopener" aria-disabled="true">Pedir por WhatsApp</a>
+<p class="note">Productos y precios de ejemplo.</p>
+</div>
+</div>
+</section>
+
+<section id="s-citas">
+<h2>Barbería El Filo</h2>
+<p class="lead">Así reserva el cliente. Las horas tachadas ya están ocupadas. Cuando reservas una, se bloquea y aparece en la agenda del barbero.</p>
+<div class="two">
+<div class="box">
+<h3>1. Servicio</h3>
+<div class="chips" id="svc"></div>
+<h3>2. Día</h3>
+<div class="chips" id="days"></div>
+<h3>3. Hora</h3>
+<div class="hours" id="hours"></div>
+<h3>4. Tus datos</h3>
+<label>Nombre<input id="rn" autocomplete="name"></label>
+<label>Teléfono<input id="rt" inputmode="tel" autocomplete="tel"></label>
+<button class="pri" id="rbtn">Reservar</button>
+<div id="rok"></div>
+</div>
+<div class="box">
+<h3>Agenda del barbero</h3>
+<p class="note" style="margin:0">Esto lo ve solo el dueño, desde su celular.</p>
+<div id="agenda"></div>
+<button id="rclr">Borrar mis reservas de prueba</button>
+</div>
+</div>
+</section>
+
+<section id="s-inventario">
+<h2>Inventario de la tienda</h2>
+<p class="lead">El inventario es la lista de todo lo que vende el negocio: cuánto le costó, a cuánto lo vende y cuántos le quedan. Cambia un precio aquí y mira el catálogo: cambia solo. Cuando registras una venta, el número de “Quedan” baja solo.</p>
+<div class="box">
+<div class="scroll"><table class="stack" id="inv"><thead><tr><th>Producto</th><th>Le costó</th><th>Lo vende a</th><th>Gana por cada uno</th><th>Quedan</th></tr></thead><tbody></tbody></table></div>
+<button id="iclr">Volver a los datos de ejemplo</button>
+</div>
+<p class="note">Productos y cantidades de ejemplo.</p>
+</section>
+
+<section id="s-ventas">
+<h2>Panel del dueño</h2>
+<p class="lead">Esto es privado: solo lo ve el dueño, con contraseña. Registra una venta abajo y mira cómo cambian los números solos.</p>
+<div class="kpis" id="kpis"></div>
+<div class="two">
+<div class="box">
+<h3>Ventas por semana</h3>
+<div id="weeks" style="display:grid;gap:8px"></div>
+<h3>Lo más vendido este mes</h3>
+<div id="top" style="display:grid;gap:8px"></div>
+</div>
+<div class="box">
+<h3>Registrar venta</h3>
+<label>Producto<select id="vp"></select></label>
+<label>Cantidad<input id="vq" type="number" min="1" value="1" inputmode="numeric"></label>
+<button class="pri" id="vbtn">Registrar venta</button>
+<h3>Ventas de hoy</h3>
+<div id="today"></div>
+<button id="vclr">Borrar mis ventas de prueba</button>
+</div>
+</div>
+<p class="note">Las ventas de días anteriores son de ejemplo.</p>
+</section>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const L=n=>'L '+Math.round(n).toLocaleString('es-HN');
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const key=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const DIAS=['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+const DIASL=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+
+/* Tabs */
+const tabs=['catalogo','citas','inventario','ventas'];
+function show(){const t=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'catalogo';
+ tabs.forEach(x=>{$('s-'+x).classList.toggle('on',x===t)});
+ document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.dataset.t===t));}
+addEventListener('hashchange',show);show();
+
+/* Productos */
+const SH={
+ camisa:'<path d="M30 22 L44 14 Q50 20 56 14 L70 22 L82 36 L70 42 L70 86 L30 86 L30 42 L18 36 Z"/>',
+ gorra:'<path d="M24 62 Q24 32 52 32 Q78 32 78 62 Z"/><path d="M72 58 L94 62 L94 67 L70 65 Z"/>',
+ tenis:'<path d="M12 56 L38 50 L48 38 L62 40 Q70 58 88 62 Q94 70 86 76 L12 76 Z"/><rect x="12" y="72" width="76" height="6" rx="3" fill="#fff" opacity=".7"/>',
+ mochila:'<rect x="28" y="30" width="44" height="56" rx="12"/><path d="M38 31 Q38 16 50 16 Q62 16 62 31" fill="none" stroke-width="5"/><rect x="36" y="56" width="28" height="18" rx="4" fill="#000" opacity=".2"/>',
+ jeans:'<path d="M32 14 L68 14 L72 88 L56 88 L50 42 L44 88 L28 88 Z"/>',
+ sudadera:'<path d="M32 22 L40 14 Q50 32 60 14 L68 22 L86 70 L76 74 L68 46 L68 88 L32 88 L32 46 L24 74 L14 70 Z"/>'};
+const P=[
+ {id:1,n:'Camisa negra',s:'camisa',c:'#222',p:350,k:180},
+ {id:2,n:'Gorra azul',s:'gorra',c:'#3d6ea8',p:250,k:120},
+ {id:3,n:'Tenis urbanos',s:'tenis',c:'#c8371e',p:1200,k:700},
+ {id:4,n:'Mochila',s:'mochila',c:'#2f5d50',p:650,k:350},
+ {id:5,n:'Jeans azul',s:'jeans',c:'#2b4a7e',p:550,k:300},
+ {id:6,n:'Sudadera gris',s:'sudadera',c:'#8a8580',p:700,k:400}];
+const BASE=P.map(x=>({p:x.p,k:x.k}));
+const OV=store.get('precios',{});
+P.forEach(x=>{const o=OV[x.id];if(o){x.p=+o.p||x.p;x.k=+o.k||x.k}});
+const STOCK0={1:12,2:8,3:3,4:6,5:10,6:2};
+let ST=store.get('stock',{...STOCK0});
+const pic=x=>`<svg viewBox="0 0 100 100" fill="${x.c}" stroke="${x.c}" aria-hidden="true">${SH[x.s]}</svg>`;
+
+/* Catálogo */
+const cart={};
+const drawProds=()=>{$('prods').innerHTML=P.map(x=>`<div class="card">${pic(x)}<b>${x.n}</b><span class="price">${L(x.p)}</span><button class="pri" data-add="${x.id}">Agregar</button></div>`).join('')};
+drawProds();
+$('prods').addEventListener('click',e=>{const id=e.target.dataset.add;if(id){cart[id]=(cart[id]||0)+1;drawCart()}});
+$('cart').addEventListener('click',e=>{const t=e.target,id=t.dataset.id;if(!id)return;cart[id]+=t.dataset.d==='+'?1:-1;if(cart[id]<=0)delete cart[id];drawCart()});
+$('cw').value=store.get('wa','');
+['cn','ce','cd','cw'].forEach(i=>$(i).addEventListener('input',()=>{store.set('wa',$('cw').value);drawCart()}));
+function drawCart(){
+ const items=Object.entries(cart).map(([id,q])=>({...P.find(p=>p.id==id),q}));
+ $('cart').innerHTML=items.length?items.map(x=>`<div class="row"><span>${x.n}<br><span class="note">${L(x.p)} c/u</span></span><span class="qty"><button data-id="${x.id}" data-d="-" aria-label="Quitar uno">−</button>${x.q}<button data-id="${x.id}" data-d="+" aria-label="Agregar uno">+</button></span></div>`).join(''):'<p class="empty">Todavía no has agregado nada.</p>';
+ const tot=items.reduce((a,x)=>a+x.p*x.q,0);$('total').textContent=L(tot);
+ const msg='¡Hola! Quiero hacer este pedido:\n'+items.map(x=>`• ${x.q} x ${x.n} — ${L(x.p*x.q)}`).join('\n')+`\nTotal: ${L(tot)}\nNombre: ${$('cn').value||'-'}\nEntrega: ${$('ce').value}${$('cd').value?' — '+$('cd').value:''}`;
+ const num=$('cw').value.replace(/\D/g,'');
+ const b=$('cbtn');b.href=`https://wa.me/${num}?text=${encodeURIComponent(msg)}`;b.setAttribute('aria-disabled',items.length?'false':'true');
+}
+drawCart();
+
+/* Citas */
+const S=[{n:'Corte',m:150},{n:'Corte + barba',m:220},{n:'Barba',m:100},{n:'Corte niño',m:120}];
+let sv=0,dy=0,hr=null;
+const days=[...Array(7)].map((_,i)=>{const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()+i);return d});
+const H=[9,10,11,12,14,15,16,17,18];
+const hh=h=>(h>12?h-12:h)+':00 '+(h<12?'am':'pm');
+const busy=(k,h)=>{let s=0;for(const c of k+h)s=(s*31+c.charCodeAt(0))%997;return s%3===0};
+let R=store.get('reservas',[]);
+function drawCitas(){
+ $('svc').innerHTML=S.map((s,i)=>`<button class="${i===sv?'sel':''}" data-s="${i}">${s.n} · ${L(s.m)}</button>`).join('');
+ $('days').innerHTML=days.map((d,i)=>`<button class="${i===dy?'sel':''}" data-d="${i}">${i===0?'Hoy':DIAS[d.getDay()]} ${d.getDate()}</button>`).join('');
+ const k=key(days[dy]),now=new Date();
+ $('hours').innerHTML=H.map(h=>{const taken=busy(k,h)||R.some(r=>r.k===k&&r.h===h)||(dy===0&&h<=now.getHours());
+  return `<button data-h="${h}" class="${h===hr?'sel':''}" ${taken?'disabled':''}>${hh(h)}</button>`}).join('');
+ const mine=R.filter(r=>r.k>=key(days[0])).sort((a,b)=>(a.k+String(a.h).padStart(2,'0')).localeCompare(b.k+String(b.h).padStart(2,'0')));
+ $('agenda').innerHTML=mine.length?mine.map(r=>{const d=new Date(r.k+'T00:00');return `<div class="row"><span><b>${DIASL[d.getDay()]} ${d.getDate()} · ${hh(r.h)}</b><br>${esc(r.n)} — ${esc(S[r.s].n)}</span><span class="note">${esc(r.t)}</span></div>`}).join(''):'<p class="empty">Sin reservas todavía. Haz una a la izquierda.</p>';
+}
+$('svc').addEventListener('click',e=>{if(e.target.dataset.s){sv=+e.target.dataset.s;drawCitas()}});
+$('days').addEventListener('click',e=>{if(e.target.dataset.d){dy=+e.target.dataset.d;hr=null;drawCitas()}});
+$('hours').addEventListener('click',e=>{if(e.target.dataset.h){hr=+e.target.dataset.h;drawCitas()}});
+$('rbtn').addEventListener('click',()=>{
+ const n=$('rn').value.trim(),t=$('rt').value.trim();
+ if(hr===null||!n){$('rok').innerHTML='<p class="empty">Escoge una hora y escribe tu nombre.</p>';return}
+ const k=key(days[dy]);R.push({k,h:hr,s:sv,n,t});store.set('reservas',R);
+ const d=days[dy];$('rok').innerHTML=`<div class="ok"><b>¡Listo, ${esc(n)}!</b><br>Tu cita de ${esc(S[sv].n)} quedó para el ${DIASL[d.getDay()]} ${d.getDate()} a las ${hh(hr)}.</div>`;
+ hr=null;$('rn').value='';$('rt').value='';drawCitas();
+});
+$('rclr').addEventListener('click',()=>{R=[];store.set('reservas',R);$('rok').innerHTML='';drawCitas()});
+drawCitas();
+
+/* Ventas */
+let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+const demo=[];
+for(let i=27;i>=1;i--){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-i);const wk=d.getDay();
+ const n=Math.floor(rnd()*5)+(wk===6?6:wk===5?4:2);
+ for(let j=0;j<n;j++){const p=P[Math.floor(rnd()**1.6*P.length)];demo.push({k:key(d),p:p.id,q:rnd()<.8?1:2})}}
+let V=store.get('ventas',[]);
+const drawSel=()=>{const v=$('vp').value;$('vp').innerHTML=P.map(p=>`<option value="${p.id}">${p.n} — ${L(p.p)}</option>`).join('');if(v)$('vp').value=v};
+drawSel();
+function drawInv(){
+ $('inv').tBodies[0].innerHTML=P.map(x=>{const s=ST[x.id]??0;
+  return `<tr><td data-l="Producto"><b>${x.n}</b></td>
+  <td data-l="Le costó"><input type="number" min="0" inputmode="numeric" value="${x.k}" data-k="${x.id}" aria-label="Costo de ${x.n}"></td>
+  <td data-l="Lo vende a"><input type="number" min="0" inputmode="numeric" value="${x.p}" data-p="${x.id}" aria-label="Precio de ${x.n}"></td>
+  <td data-l="Gana por cada uno"><b>${L(x.p-x.k)}</b></td>
+  <td data-l="Quedan"><span class="stock"><button data-s="${x.id}" data-d="-" aria-label="Quitar uno">−</button><span class="${s<=3?'low':''}">${s}${s===0?' (agotado)':s<=3?' (pocos)':''}</span><button data-s="${x.id}" data-d="+" aria-label="Llegó uno más">+</button></span></td></tr>`}).join('');
+}
+$('inv').addEventListener('change',e=>{const t=e.target,id=t.dataset.k||t.dataset.p;if(!id)return;const x=P.find(p=>p.id==id),v=Math.max(0,+t.value||0);
+ if(t.dataset.k)x.k=v;else x.p=v;OV[id]={p:x.p,k:x.k};store.set('precios',OV);all()});
+$('inv').addEventListener('click',e=>{const id=e.target.dataset.s;if(!id)return;ST[id]=Math.max(0,(ST[id]||0)+(e.target.dataset.d==='+'?1:-1));store.set('stock',ST);drawInv()});
+$('iclr').addEventListener('click',()=>{P.forEach((x,i)=>{x.p=BASE[i].p;x.k=BASE[i].k});for(const k in OV)delete OV[k];store.set('precios',OV);ST={...STOCK0};store.set('stock',ST);all()});
+function all(){drawProds();drawCart();drawSel();drawInv();drawVentas()}
+function drawVentas(){
+ const all=demo.concat(V),tk=key(new Date());
+ const val=s=>{const p=P.find(x=>x.id==s.p);return{t:p.p*s.q,g:(p.p-p.k)*s.q}};
+ const sum=list=>list.reduce((a,s)=>{const v=val(s);a.t+=v.t;a.g+=v.g;return a},{t:0,g:0});
+ const hoy=sum(all.filter(s=>s.k===tk)),mes=sum(all);
+ const byP={},byD=[0,0,0,0,0,0,0];
+ all.forEach(s=>{byP[s.p]=(byP[s.p]||0)+s.q;byD[new Date(s.k+'T00:00').getDay()]+=val(s).t});
+ const topId=Object.keys(byP).sort((a,b)=>byP[b]-byP[a])[0],tp=P.find(p=>p.id==topId);
+ const best=byD.indexOf(Math.max(...byD));
+ $('kpis').innerHTML=[['Vendiste hoy',L(hoy.t),1],['Ganaste hoy',L(hoy.g)],['Vendiste en 4 semanas',L(mes.t)],['Ganaste en 4 semanas',L(mes.g),1],['Lo más vendido',tp.n],['Tu mejor día',DIASL[best]]]
+  .map(([a,b,h])=>`<div class="kpi${h?' hot':''}"><span>${a}</span><strong>${b}</strong></div>`).join('');
+ const W=[0,0,0,0];const t0=new Date();t0.setHours(0,0,0,0);
+ all.forEach(s=>{const ago=Math.floor((t0-new Date(s.k+'T00:00'))/864e5);const w=Math.min(3,Math.floor(ago/7));W[3-w]+=val(s).t});
+ const mx=Math.max(...W);
+ $('weeks').innerHTML=W.map((v,i)=>`<div class="bar"><span>${i===3?'Esta semana':'Hace '+(3-i)+' sem.'}</span><i style="width:${v/mx*100}%"></i><em>${L(v)}</em></div>`).join('');
+ const tops=P.map(p=>({n:p.n,q:byP[p.id]||0})).sort((a,b)=>b.q-a.q).slice(0,4),tm=tops[0].q||1;
+ $('top').innerHTML=tops.map(x=>`<div class="bar"><span>${x.n}</span><i style="width:${x.q/tm*100}%"></i><em>${x.q} vendidos</em></div>`).join('');
+ const td=V.filter(s=>s.k===tk);
+ $('today').innerHTML=td.length?td.map(s=>{const p=P.find(x=>x.id==s.p);return `<div class="row"><span>${s.q} x ${p.n}</span><b>${L(p.p*s.q)}</b></div>`}).join(''):'<p class="empty">Hoy no has registrado ventas. Registra una arriba.</p>';
+}
+$('vbtn').addEventListener('click',()=>{const q=Math.max(1,parseInt($('vq').value)||1),id=+$('vp').value;V.push({k:key(new Date()),p:id,q});store.set('ventas',V);ST[id]=Math.max(0,(ST[id]||0)-q);store.set('stock',ST);$('vq').value=1;drawVentas();drawInv()});
+$('vclr').addEventListener('click',()=>{V=[];store.set('ventas',V);drawVentas()});
+drawVentas();drawInv();
+}
+</script>
+</body>
+</html>

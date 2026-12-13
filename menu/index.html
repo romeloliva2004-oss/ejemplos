@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Comedor La Ceiba</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Work+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf3e2,#14231b);--ink:light-dark(#1d2a22,#f6ecd6);--mut:light-dark(#56604f,#b9c2b0);--pan:light-dark(#fff,#1d3127);--line:light-dark(#e6d9bd,#2e4538);--g:#1f5c3d;--y:#f2b632;--r:#c2412d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Work Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+header{background:var(--g);color:#fbf3e2;padding:22px 16px 26px;position:relative;overflow:hidden}
+header svg.leaf{position:absolute;right:-30px;top:-20px;width:200px;opacity:.18}
+.w{max-width:760px;margin:0 auto;position:relative}
+.mesa{display:inline-block;background:var(--y);color:#1d2a22;font-weight:700;font-size:14px;padding:4px 12px;border-radius:999px;margin-bottom:10px}
+h1{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:clamp(34px,8vw,50px);line-height:1.02;margin:0 0 6px}
+header p{margin:0;color:#d9e6d6}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding:10px 16px}
+input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--pan);color:var(--ink)}
+.cats{display:flex;gap:8px;overflow-x:auto;margin-top:10px;padding-bottom:2px;scrollbar-width:none}
+.cats a{flex:none;text-decoration:none;color:var(--ink);font-weight:600;padding:9px 14px;border-radius:999px;border:1px solid var(--line);background:var(--pan);min-height:40px;display:inline-flex;align-items:center;gap:6px}
+.cats a.on{background:var(--g);border-color:var(--g);color:#fff}
+main{padding:8px 16px}
+h2{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;font-size:26px;margin:26px 0 8px;display:flex;align-items:center;gap:10px;scroll-margin-top:120px}
+h2 svg{width:34px;height:34px;flex:none}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;padding:14px 0;border-bottom:1px dashed var(--line);align-items:center}
+.it b{font-size:17px}
+.it p{margin:0;color:var(--mut);font-size:14px;grid-column:1}
+.tag{display:inline-block;font-size:12px;font-weight:700;color:#fff;background:var(--r);border-radius:6px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.pr{grid-column:2;grid-row:1 / span 2;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.pr span{font-weight:700;font-size:17px}
+.q{display:flex;align-items:center;gap:6px}
+button{font:inherit;font-weight:700;min-width:40px;min-height:40px;border-radius:12px;border:1px solid var(--g);background:var(--pan);color:var(--ink);cursor:pointer}
+button.add{background:var(--g);color:#fff}
+button:focus-visible,input:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.empty{color:var(--mut);padding:20px 0}
+.order{position:fixed;left:0;right:0;bottom:0;z-index:9;background:#1d2a22;color:#fbf3e2;padding:12px 16px;transform:translateY(110%);transition:transform .25s}
+.order.on{transform:none}
+.order .w{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.order a{background:#1b7f45;color:#fff;font-weight:700;text-decoration:none;padding:12px 16px;border-radius:12px;min-height:44px;display:inline-flex;align-items:center}
+.note{font-size:13px;color:var(--mut);margin:24px 0}
+@media (prefers-reduced-motion:reduce){.order{transition:none}}
+</style>
+</head>
+<body>
+<header><div class="w">
+<svg class="leaf" viewBox="0 0 100 100" fill="#fbf3e2" aria-hidden="true"><path d="M50 5 C80 20 90 55 50 95 C10 55 20 20 50 5 Z"/></svg>
+<span class="mesa">Mesa 4</span>
+<h1>Comedor La Ceiba</h1>
+<p>Comida típica hondureña. Toca + para armar tu pedido y mándalo a la cocina.</p>
+</div></header>
+
+<div class="bar"><div class="w">
+<input id="q" type="search" placeholder="Buscar: baleada, sopa, licuado…" aria-label="Buscar en el menú">
+<nav class="cats" id="cats"></nav>
+</div></div>
+
+<main class="w" id="menu"></main>
+<p class="note w" style="padding:0 16px">Restaurante y precios de ejemplo.</p>
+
+<div class="order" id="order"><div class="w">
+<span id="osum"></span>
+<a id="osend" target="_blank" rel="noopener">Enviar a la cocina</a>
+</div></div>
+
+<script>
+{
+const IC={
+ des:'<circle cx="20" cy="20" r="15" fill="#fff" stroke="#e6d9bd" stroke-width="2"/><circle cx="20" cy="20" r="6" fill="#f2b632"/>',
+ bal:'<path d="M4 24 Q20 6 36 24 Z" fill="#f2d79b" stroke="#c99a45" stroke-width="2"/><path d="M8 24 Q20 13 32 24" fill="none" stroke="#7a3b1e" stroke-width="3"/>',
+ pla:'<ellipse cx="20" cy="24" rx="17" ry="9" fill="#fff" stroke="#e6d9bd" stroke-width="2"/><circle cx="14" cy="21" r="5" fill="#7a3b1e"/><rect x="20" y="17" width="11" height="6" rx="3" fill="#f2b632"/>',
+ sop:'<path d="M4 16 H36 Q34 34 20 34 Q6 34 4 16 Z" fill="#c2412d"/><path d="M12 12 Q14 6 12 2 M20 12 Q22 6 20 2 M28 12 Q30 6 28 2" stroke="#9aa59a" stroke-width="2" fill="none"/>',
+ beb:'<path d="M10 6 H30 L27 36 H13 Z" fill="#f2b632" opacity=".9"/><path d="M22 2 L26 12" stroke="#1f5c3d" stroke-width="3"/>',
+ pos:'<path d="M6 26 L20 8 L34 26 Z" fill="#f2d79b"/><rect x="6" y="26" width="28" height="8" rx="2" fill="#c2412d"/>'};
+const C=[
+ {id:'desayunos',n:'Desayunos',i:'des',x:[['Desayuno típico','Huevos, frijoles fritos, mantequilla, queso, aguacate y tortillas',120,1],['Huevos rancheros','Con salsa de tomate y tortillas',95],['Panqueques','Con miel y mantequilla',75]]},
+ {id:'baleadas',n:'Baleadas',i:'bal',x:[['Baleada sencilla','Frijoles, queso y mantequilla',25],['Baleada con todo','Más huevo y aguacate',40,1],['Baleada con carne','Carne asada picada',55]]},
+ {id:'platos',n:'Platos fuertes',i:'pla',x:[['Carne asada','Con chismol, tajadas, frijoles y tortillas',180,1],['Pollo chuco','Pollo frito sobre tajadas verdes con aderezo',150],['Pescado frito','Con tostones y ensalada',220],['Plato del día','Pregunta al mesero',110]]},
+ {id:'sopas',n:'Sopas',i:'sop',x:[['Sopa de caracol','Con leche de coco y yuca',190,1],['Sopa de frijoles','Con huevo y queso',90],['Sopa de res','Con verduras',140]]},
+ {id:'bebidas',n:'Bebidas',i:'beb',x:[['Licuado de banano','Con leche',40],['Horchata','Hecha en casa',30],['Refresco natural','Del día',25],['Café','De altura',20]]},
+ {id:'postres',n:'Postres',i:'pos',x:[['Tres leches','La porción',55,1],['Arroz con leche','Con canela',35]]}];
+let items=[];C.forEach(c=>c.x.forEach(([n,d,p,h])=>items.push({c:c.id,n,d,p,h})));
+items.forEach((x,i)=>x.k=i);
+const O={};
+const $=id=>document.getElementById(id);
+const L=n=>'L '+n.toLocaleString('es-HN');
+$('cats').innerHTML=C.map(c=>`<a href="#${c.id}" data-c="${c.id}">${c.n}</a>`).join('');
+function draw(){
+ const q=$('q').value.trim().toLowerCase();
+ const html=C.map(c=>{const list=items.filter(x=>x.c===c.id&&(!q||(x.n+' '+x.d).toLowerCase().includes(q)));
+  if(!list.length)return'';
+  return `<h2 id="${c.id}"><svg viewBox="0 0 40 40" aria-hidden="true">${IC[c.i]}</svg>${c.n}</h2>`+list.map(x=>{const n=O[x.k]||0;
+   return `<div class="it"><b>${x.n}${x.h?'<span class="tag">Favorito</span>':''}</b><p>${x.d}</p><div class="pr"><span>${L(x.p)}</span><div class="q">${n?`<button data-k="${x.k}" data-d="-1" aria-label="Quitar ${x.n}">−</button><b>${n}</b>`:''}<button class="add" data-k="${x.k}" data-d="1" aria-label="Agregar ${x.n}">+</button></div></div></div>`}).join('')}).join('');
+ $('menu').innerHTML=html||'<p class="empty">No encontramos eso. Prueba con otra palabra.</p>';
+ const sel=items.filter(x=>O[x.k]);const cnt=sel.reduce((a,x)=>a+O[x.k],0),tot=sel.reduce((a,x)=>a+O[x.k]*x.p,0);
+ $('order').classList.toggle('on',cnt>0);
+ $('osum').textContent=`${cnt} ${cnt===1?'cosa':'cosas'} · ${L(tot)}`;
+ $('osend').href='https://wa.me/?text='+encodeURIComponent('Pedido de la Mesa 4:\n'+sel.map(x=>`• ${O[x.k]} x ${x.n}`).join('\n')+`\nTotal: ${L(tot)}`);
+}
+$('menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.k;O[k]=Math.max(0,(O[k]||0)+ +b.dataset.d);if(!O[k])delete O[k];draw()});
+$('q').addEventListener('input',draw);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)document.querySelectorAll('.cats a').forEach(a=>a.classList.toggle('on',a.dataset.c===e.target.id))}),{rootMargin:'-130px 0px -70% 0px'});
+const mo=new MutationObserver(()=>{io.disconnect();document.querySelectorAll('main h2').forEach(h=>io.observe(h))});
+mo.observe($('menu'),{childList:true});
+draw();
+}
+</script>
+</body>
+</html>

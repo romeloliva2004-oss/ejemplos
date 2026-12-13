@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Café La Montaña</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Work+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4ead9,#1b120c);--ink:light-dark(#2a1a10,#f4ead9);--mut:light-dark(#5e4637,#d2bea9);--acc:#d9622b;--deep:#3b2316;--pan:light-dark(#fff8ee,#2a1c13)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Work Sans",system-ui,sans-serif;overflow-x:clip}
+.hero{background:radial-gradient(circle at 70% 40%,#7a4426,#3b2316 55%,#22140c);color:#f4ead9;min-height:92vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:center;padding:24px 20px;gap:10px;position:relative}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr);min-height:auto;padding-top:28px}}
+nav{position:absolute;top:0;left:0;right:0;display:flex;justify-content:space-between;align-items:center;padding:16px 20px;font-weight:600}
+nav span{font-family:"Young Serif",Georgia,serif;font-size:20px}
+.txt{max-width:520px;margin-inline:auto;padding-top:40px}
+h1{font-family:"Young Serif",Georgia,serif;font-size:clamp(38px,7vw,60px);line-height:1.02;margin:0 0 14px}
+.txt p{color:#e5cfb6;margin:0 0 22px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:12px 22px;border-radius:999px;background:var(--acc);color:#fff;font-weight:600;text-decoration:none}
+.btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#c{width:100%;height:min(62vh,560px);display:block;cursor:grab;touch-action:pan-y}
+.hint{text-align:center;font-size:14px;color:#c8b39f;margin:0}
+section{max-width:1100px;margin:0 auto;padding:56px 20px}
+h2{font-family:"Young Serif",Georgia,serif;font-size:clamp(30px,5vw,42px);line-height:1.05;margin:0 0 20px}
+.menu{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:4px 40px}
+.item{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid light-dark(#dccab2,#4a3426)}
+.item small{display:block;color:var(--mut);font-size:14px}
+.item b{color:light-dark(#a8441a,#f08a55);white-space:nowrap}
+.info{background:var(--deep);color:#f4ead9}
+.info section{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.info h3{font-family:"Young Serif",Georgia,serif;font-size:24px;margin:0 0 6px}
+.info p{margin:0;color:#e5cfb6}
+footer{text-align:center;padding:24px;font-size:14px;color:var(--mut)}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="hero">
+<nav><span>Café La Montaña</span><a class="btn" href="https://wa.me/?text=Hola%2C%20quiero%20pedir%20un%20caf%C3%A9" target="_blank" rel="noopener">Pedir</a></nav>
+<div class="txt">
+<h1>Café de altura, recién hecho.</h1>
+<p>Granos de las montañas de Honduras, tostados aquí mismo. Ven a tomarlo calientito o pídelo por WhatsApp.</p>
+<a class="btn" href="#menu">Ver el menú</a>
+</div>
+<div><canvas id="c" aria-label="Taza de café en 3D que gira"></canvas><p class="hint">Arrastra la taza con el dedo para girarla</p></div>
+</div>
+
+<section id="menu">
+<h2>Menú</h2>
+<div class="menu" id="m"></div>
+<p style="font-size:14px;color:var(--mut)">Negocio y precios de ejemplo.</p>
+</section>
+
+<div class="info"><section>
+<div><h3>Horario</h3><p>Lunes a sábado<br>7:00 am a 8:00 pm</p></div>
+<div><h3>Dónde estamos</h3><p>Barrio El Centro,<br>frente al parque</p></div>
+<div><h3>Pedidos</h3><p>Por WhatsApp, te lo llevamos o lo recoges listo.</p></div>
+</section></div>
+<footer>Página de ejemplo con efecto 3D</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const M=[['Café americano','Taza grande',40],['Capuchino','Con espuma de leche',65],['Café con leche','El de siempre',50],['Frappé de café','Bien frío',85],['Pan de banano','Hecho en casa',35],['Semita de yema','Recién horneada',25]];
+document.getElementById('m').innerHTML=M.map(([n,d,p])=>`<div class="item"><span>${n}<small>${d}</small></span><b>L ${p}</b></div>`).join('');
+
+if(window.THREE){
+const cv=document.getElementById('c');
+const r=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});
+r.setPixelRatio(Math.min(devicePixelRatio,2));
+r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;
+r.outputEncoding=THREE.sRGBEncoding;
+const sc=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,1,.1,100);cam.position.set(0,3.2,7.5);cam.lookAt(0,.9,0);
+
+sc.add(new THREE.HemisphereLight(0xffe7cc,0x3b2316,.55));
+const sun=new THREE.DirectionalLight(0xfff1dd,1.2);sun.position.set(3,6,4);sun.castShadow=true;
+sun.shadow.mapSize.set(1024,1024);sun.shadow.camera.left=-4;sun.shadow.camera.right=4;sun.shadow.camera.top=4;sun.shadow.camera.bottom=-4;sun.shadow.radius=6;
+sc.add(sun);
+const rim=new THREE.PointLight(0xff9a5a,.8,20);rim.position.set(-4,3,-3);sc.add(rim);
+
+const floor=new THREE.Mesh(new THREE.CircleGeometry(4,48),new THREE.ShadowMaterial({opacity:.35}));
+floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
+
+const g=new THREE.Group();sc.add(g);
+const cer=new THREE.MeshStandardMaterial({color:0xf6efe6,roughness:.35,metalness:.05});
+const band=new THREE.MeshStandardMaterial({color:0xd9622b,roughness:.4});
+// Plato
+const plate=new THREE.Mesh(new THREE.CylinderGeometry(1.9,1.6,.14,64),cer);plate.position.y=.07;plate.castShadow=plate.receiveShadow=true;g.add(plate);
+// Taza (perfil girado)
+const pts=[[0,0],[.9,0],[1.02,.12],[1.15,.9],[1.25,1.75],[1.18,1.78],[1.08,.95],[.95,.2],[0,.2]].map(([x,y])=>new THREE.Vector2(x,y));
+const cup=new THREE.Mesh(new THREE.LatheGeometry(pts,64),cer);cup.position.y=.14;cup.castShadow=cup.receiveShadow=true;g.add(cup);
+const stripe=new THREE.Mesh(new THREE.CylinderGeometry(1.205,1.17,.16,64,1,true),band);stripe.position.y=1.3;g.add(stripe);
+// Asa
+const handle=new THREE.Mesh(new THREE.TorusGeometry(.42,.11,20,48,Math.PI*1.25),cer);
+handle.position.set(1.28,1.05,0);handle.rotation.z=-Math.PI*.62;handle.castShadow=true;g.add(handle);
+// Café
+const coffee=new THREE.Mesh(new THREE.CircleGeometry(1.12,64),new THREE.MeshStandardMaterial({color:0x4a2812,roughness:.15,metalness:.1}));
+coffee.rotation.x=-Math.PI/2;coffee.position.y=1.7;g.add(coffee);
+const foam=new THREE.Mesh(new THREE.TorusGeometry(.45,.08,12,40),new THREE.MeshStandardMaterial({color:0xd9b48c,roughness:.8}));
+foam.rotation.x=-Math.PI/2;foam.position.y=1.71;g.add(foam);
+// Granos
+const beanM=new THREE.MeshStandardMaterial({color:0x5a3018,roughness:.45});
+for(let i=0;i<5;i++){const b=new THREE.Mesh(new THREE.SphereGeometry(.16,20,14),beanM);b.scale.set(1,.6,1.4);
+ const a=i*1.3+.6;b.position.set(Math.cos(a)*2.5,.1,Math.sin(a)*2.5);b.rotation.y=a;b.castShadow=true;sc.add(b)}
+// Vapor
+const steamM=new THREE.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.0,depthWrite:false});
+const steam=[...Array(14)].map((_,i)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(.14,12,10),steamM.clone());s.userData.t=i/14;g.add(s);return s});
+
+function size(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+const ro=new ResizeObserver(size);ro.observe(cv);size();
+
+let rotY=0,vel=.006,drag=false,lx=0;
+cv.addEventListener('pointerdown',e=>{drag=true;lx=e.clientX;cv.style.cursor='grabbing'});
+addEventListener('pointerup',()=>{drag=false;cv.style.cursor='grab'});
+addEventListener('pointermove',e=>{if(!drag)return;vel=(e.clientX-lx)*.004;lx=e.clientX});
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let t0=performance.now();
+function loop(now){
+ const dt=Math.min(.05,(now-t0)/1000);t0=now;
+ if(!drag)vel+=(.006-vel)*.03;
+ rotY+=still?0:vel;g.rotation.y=rotY;
+ g.position.y=still?0:Math.sin(now/900)*.06;
+ steam.forEach((s,i)=>{s.userData.t=(s.userData.t+dt*.22)%1;const t=s.userData.t;
+  s.position.set(Math.sin(t*6+i)*.25*t,1.8+t*1.8,Math.cos(t*5+i)*.2*t);s.scale.setScalar(.6+t*1.6);s.material.opacity=still?0:Math.sin(t*Math.PI)*.22});
+ r.render(sc,cam);requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+}
+}
+</script>
+</body>
+</html>
