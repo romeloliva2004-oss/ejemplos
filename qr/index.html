@@ -77,6 +77,11 @@ input:focus{border-color:var(--c);outline:0}
 #impr{display:none}
 @media print{@page{size:letter;margin:.4in}body{background:#fff}body>*:not(#impr){display:none!important}#impr{display:grid;grid-template-columns:repeat(var(--n),max-content);gap:.18in;justify-content:center}#impr .pieza{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}#impr .p-mesa{width:3.35in}#impr .p-puerta{width:3.6in}#impr .p-tarjeta{width:3.5in}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+.mapa{height:100%;display:flex;flex-direction:column;background:#fff;color:#16242c}
+.plano{flex:0 0 46%;display:grid;place-items:center;background:linear-gradient(28deg,#0000 47%,#fff 47% 53%,#0000 53%),linear-gradient(118deg,#0000 30%,#fff 30% 34%,#0000 34% 68%,#fff 68% 71%,#0000 71%),linear-gradient(90deg,#d3e6d0 0 24%,#e6e9e4 24%)}
+.plano svg{width:64px;height:64px;fill:#d93025;stroke:#fff;stroke-width:1.2;filter:drop-shadow(0 5px 4px #0004)}
+.mapa b{font-size:25px;line-height:1.1;margin:18px 20px 6px}.mapa p{margin:0 20px;font-size:15px;line-height:1.55}
+.mapa a{margin:auto 20px 24px;padding:13px;border-radius:99px;background:var(--c);color:var(--sobre);text-align:center;font-weight:700;text-decoration:none}
 </style>
 </head>
 <body>
@@ -105,6 +110,7 @@ input:focus{border-color:var(--c);outline:0}
 const BASE = 'https://romeloliva2004-oss.github.io/ejemplos/';
 const $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const I = { menu: '<path d="M7 3v7a3 3 0 0 0 3 3v8M4.5 3v6M13 3v0M9.8 3v6M17 21v-7h-2.5C14.5 8 15.5 4 19 3v18"/>', wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 10h6M9 13.5h4"/>', wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M6 13a9 9 0 0 1 12 0M9.2 16.7a4 4 0 0 1 5.6 0"/><path d="M12 20h.01"/>', res: '<path d="M12 3l2.7 5.7 6.1.8-4.5 4.3 1.2 6.2L12 17l-5.5 3 1.2-6.2L3.2 9.5l6.1-.8z"/>', ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>' };
+I.map = '<path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.6"/>';
 const T = {
   menu: { n: 'Menú', q: 'Vea el menú y pida desde aquí', campos: [['url', 'Dirección de la página', 'url', BASE + 'restaurante/']], v: 'Entra directo al menú. El pedido ya sabe de qué mesa viene, y llega escrito al WhatsApp del restaurante.' },
   wa: { n: 'WhatsApp', q: 'Escríbanos por WhatsApp', campos: [['tel', 'Número de WhatsApp', 'tel', '', 'Ej. 9999-8888'], ['msg', 'Mensaje que ya va escrito', 'text', 'Hola, quiero más información']], v: 'Se abre el chat con el mensaje listo. El cliente solo toca enviar, y usted no tiene que dictar el número.' },
@@ -113,6 +119,9 @@ const T = {
   ig: { n: 'Instagram', q: 'Síganos en Instagram', campos: [['usr', 'Usuario', 'text', 'laporraazul', '@sunegocio']], v: 'Abre el perfil del negocio para que el cliente lo siga ahí mismo.' },
 };
 const COL = ['#1f3fa8', '#c9321c', '#0f6b4f', '#111318', '#7a2e6f', '#e0a100', '#0e7c9b'];
+/* Ejemplos reales: se abren con ?ej=nombre */
+const REAL = { miniprice: { n: 'Mini Price', c: '#0d6b7b', url: 'https://maps.app.goo.gl/9xxD8BzAmS9dNBt59', d: ['San Marcos de Colón, Choluteca', 'Abierto todos los días', '8:00 a. m. a 8:00 p. m.', 'Tel. 3385-2398'], q: 'Encuéntrenos en Google Maps', v: 'Se abre Mini Price en Google Maps, con su ubicación en San Marcos de Colón, el horario, el teléfono y las reseñas de sus clientes.' } };
+const real = REAL[new URLSearchParams(location.search).get('ej')], esReal = () => S.t === 'res' && real && S.d.rurl === real.url, dice = (k) => (esReal() ? real[k] : T[S.t][k]);
 const S = { t: 'menu', f: 'mesa', c: COL[0], e: 'suave', n: 8, d: {} };
 Object.values(T).forEach((t) => t.campos.forEach((c) => (S.d[c[0]] = c[3])));
 const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.substr(i, 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
@@ -127,8 +136,8 @@ function texto(mesa) {
   if (S.t === 'res') return d.rurl.trim() || 'https://www.google.com/maps';
   return 'https://instagram.com/' + (d.usr.trim().replace(/^@/, '') || 'instagram');
 }
-const dib = (m) => QR.svg(texto(m), { color: legible(S.c), estilo: S.e, centro: I[S.t] });
-function pieza(m) { const con1 = S.t === 'menu' && S.n > 0; return `<div class="pieza p-${S.f}"><div class="in"><div class="nom">${esc($('nom').value.trim() || 'Su negocio')}</div><div class="que">${T[S.t].q}</div><div class="qr">${dib(m)}</div>${con1 ? `<div class="num">Mesa ${m}</div>` : ''}<div class="com">Abra la cámara y apunte al código</div></div></div>`; }
+const dib = (m) => QR.svg(texto(m), { color: legible(S.c), estilo: S.e, centro: I[esReal() ? 'map' : S.t] });
+function pieza(m) { const con1 = S.t === 'menu' && S.n > 0; return `<div class="pieza p-${S.f}"><div class="in"><div class="nom">${esc($('nom').value.trim() || 'Su negocio')}</div><div class="que">${dice('q')}</div><div class="qr">${dib(m)}</div>${con1 ? `<div class="num">Mesa ${m}</div>` : ''}<div class="com">Abra la cámara y apunte al código</div></div></div>`; }
 function pinta() {
   const r = document.documentElement.style; r.setProperty('--c', S.c); r.setProperty('--sobre', con(S.c, '#ffffff') >= 4 ? '#fff' : '#14120c');
   document.querySelector('meta[name=theme-color]').content = S.c;
@@ -139,11 +148,12 @@ function pinta() {
 }
 let marco = '';
 function telefono() {
-  const u = texto(4), ico = (i) => `<svg viewBox="0 0 24 24">${I[i]}</svg>`; $('vtxt').textContent = T[S.t].v; let h;
+  const u = texto(4), ico = (i) => `<svg viewBox="0 0 24 24">${I[i]}</svg>`; $('vtxt').textContent = dice('v'); if (S.t === 'res' && S.d.rurl) $('vtxt').insertAdjacentHTML('beforeend', ` <a href="${esc(texto(4))}" target="_blank" rel="noopener">Abrirlo en Google</a>`); let h;
   if (S.t === 'menu' && u.startsWith(BASE)) h = `<iframe title="La página que se abre" loading="lazy" src="../${esc(u.slice(BASE.length))}"></iframe>`;
   else if (S.t === 'menu') h = `<div class="cen">${ico('menu')}<b>${esc(u.replace(/^https?:\/\//, ''))}</b><span>Se abre la página del negocio</span></div>`;
   else if (S.t === 'wa') h = `<div class="chat"><header>${esc($('nom').value)}</header><div>${esc(S.d.msg)}</div></div>`;
   else if (S.t === 'wifi') h = `<div class="cen">${ico('wifi')}<b>¿Conectarse a “${esc(S.d.red)}”?</b><span>El teléfono pone la clave solo</span></div>`;
+  else if (esReal()) h = `<div class="mapa"><div class="plano">${ico('map')}</div><b>${esc($('nom').value)}</b><p>${real.d.map(esc).join('<br>')}</p><a href="${esc(real.url)}" target="_blank" rel="noopener">Cómo llegar</a></div>`;
   else if (S.t === 'res') h = `<div class="cen"><div style="display:flex">${'<svg viewBox="0 0 24 24" style="width:38px;height:38px;fill:#f5b301;stroke:none">' .concat(I.res, '</svg>').repeat(5)}</div><b>${esc($('nom').value)}</b><span>Califique su visita</span></div>`;
   else h = `<div class="cen">${ico('ig')}<b>@${esc(S.d.usr.replace(/^@/, ''))}</b><span>Se abre el perfil en Instagram</span></div>`;
   if (h !== marco) { marco = h; $('pan').innerHTML = h; }
@@ -165,6 +175,7 @@ $('png').onclick = () => { const s = dib(4), im = new Image(); im.onload = () =>
 if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) { $('esc').addEventListener('pointermove', (e) => { const r = $('esc').getBoundingClientRect(); $('obj').style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 34 + 'deg'); $('obj').style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 14 + 'deg'); }); $('esc').addEventListener('pointerleave', () => { $('obj').style.removeProperty('--ry'); $('obj').style.removeProperty('--rx'); }); }
 const suyo = (new URLSearchParams(location.search).get('n') || '').trim().slice(0, 34);
 if (suyo) { const k = suyo.normalize('NFD').replace(/[^a-zA-Z0-9 ]/g, ''); $('nom').value = suyo; S.d.url = BASE + 'restaurante/?n=' + encodeURIComponent(suyo); S.d.red = k.replace(/ /g, '') + '-Clientes'; S.d.usr = k.replace(/ /g, '').toLowerCase(); }
+if (real) { $('nom').value = real.n; S.t = 'res'; S.c = real.c; S.d.rurl = real.url; }
 campos(); pinta(); telefono();
 })();
 </script>
