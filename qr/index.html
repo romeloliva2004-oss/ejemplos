@@ -1,54 +1,172 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es-HN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tarjeta QR de demos</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Códigos QR para su negocio</title>
+<meta name="description" content="Menú, WhatsApp, Wi-Fi y reseñas en un código QR con los colores de su negocio, listo para imprimir.">
+<meta name="theme-color" content="#1f3fa8">
+<meta property="og:title" content="Códigos QR para su negocio">
+<meta property="og:description" content="Menú, WhatsApp, Wi-Fi y reseñas, con los colores de su negocio.">
+<meta property="og:image" content="https://romeloliva2004-oss.github.io/ejemplos/og/qr.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gabarito:wght@400;500;600;800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light}
+:root{color-scheme:light;--c:#1f3fa8;--osc:#16307f;--sobre:#fff;--fondo:color-mix(in oklab,var(--c) 13%,#fff);--mesa:color-mix(in oklab,var(--c) 30%,#fff);--tinta:color-mix(in oklab,var(--c) 28%,#0d0f16);--gris:color-mix(in oklab,var(--c) 26%,#4b4f5c);--linea:color-mix(in oklab,var(--c) 26%,#fff);--suave:cubic-bezier(.16,1,.3,1)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:#c8371e;color:#111;font:16px/1.5 "Schibsted Grotesk",system-ui,sans-serif;display:grid;place-items:center;min-height:100vh;padding:20px}
-.card{background:#fff;width:min(420px,100%);border-radius:22px;overflow:hidden;box-shadow:0 18px 40px rgba(0,0,0,.15)}
-.top{background:#111;color:#fff;padding:26px 24px}
-h1{font-size:clamp(28px,7vw,36px);line-height:1.05;margin:0 0 6px}
-.top p{margin:0;color:#c9c3ba}
-.qr{padding:26px;display:grid;place-items:center;gap:10px}
-#qr{width:260px;height:260px;display:grid;place-items:center;border:3px solid #111;border-radius:16px;padding:14px;background:#fff}
-#qr img,#qr canvas{width:100%!important;height:auto!important;image-rendering:pixelated}
-.qr b{font-size:20px}
-ul{list-style:none;margin:0;padding:0 24px 24px;display:grid;gap:8px}
-li{display:flex;gap:10px;align-items:center;font-weight:600}
-li i{width:12px;height:12px;border-radius:3px;background:#c8371e;flex:none}
-.err{color:#c8371e;font-size:14px;text-align:center}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:400 17px/1.5 Gabarito,system-ui,sans-serif;transition:background-color .4s;overflow-x:clip}
+h1,h2,p{margin:0;text-wrap:balance}
+button,input{font:inherit;color:inherit}button{cursor:pointer;border:0;-webkit-tap-highlight-color:transparent}
+:focus-visible{outline:3px solid var(--c);outline-offset:3px}
+.demo{background:var(--tinta);color:#fff;font-size:15px}.demo .w{display:flex;min-height:44px;align-items:center}.demo a{color:#fff;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:3px}
+.w{width:min(1240px,100% - 40px);margin-inline:auto}
+.g{display:grid;gap:28px;padding-block:28px 120px}
+h1{font-weight:800;font-size:clamp(38px,8.4vw,66px);line-height:.98;letter-spacing:-.025em;max-width:13ch}
+.ent{max-width:44ch;margin-top:12px;color:var(--gris);font-size:18px}
+/* escena */
+.esc{position:relative;border-radius:26px;background:var(--mesa);overflow:hidden;min-height:520px;display:grid;place-items:center;padding:34px 20px 74px;perspective:1300px;transition:background-color .4s}
+.esc::after{content:"";position:absolute;inset:auto 0 0;height:31%;background:color-mix(in oklab,var(--c) 42%,#fff);z-index:0;transition:background-color .4s}
+.obj{position:relative;z-index:1;transform-style:preserve-3d;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-13deg));transition:transform .5s var(--suave)}
+.pieza{container-type:inline-size;position:relative;background:var(--c);color:var(--sobre);width:300px;text-align:center;overflow:hidden;transition:background-color .4s}
+.pieza .in{display:flex;flex-direction:column;align-items:center}
+.pieza .nom{font-weight:800;line-height:1;letter-spacing:-.015em;text-wrap:balance;overflow-wrap:anywhere}
+.pieza .qr{background:#fff;overflow:hidden}.pieza .qr svg{display:block;width:100%;height:auto}
+.p-mesa{border-radius:18px;aspect-ratio:3/4.35}.p-mesa .in{height:100%;padding:8cqw 7cqw 6cqw;gap:3.4cqw}
+.p-mesa .nom{font-size:11cqw;max-width:9em}.p-mesa .que{font-size:5.8cqw;line-height:1.2;font-weight:500}.p-mesa .qr{width:68cqw;border-radius:6cqw;margin-top:auto}.p-mesa .num{font-weight:800;font-size:9cqw;line-height:1;margin-top:auto}.p-mesa .com{font-size:4.6cqw}
+.p-puerta{border-radius:50%;aspect-ratio:1;width:min(370px,78vw)}.p-puerta .in{height:100%;justify-content:center;gap:2.6cqw}.p-puerta::before{content:"";position:absolute;inset:2.6cqw;border:.7cqw solid currentColor;border-radius:50%;opacity:.75}
+.p-puerta .nom{font-size:8cqw;max-width:8em}.p-puerta .que{font-size:4.6cqw;max-width:15em;line-height:1.15;font-weight:500}.p-puerta .qr{width:45cqw;border-radius:4cqw}.p-puerta .num,.p-puerta .com{display:none}
+.p-tarjeta{border-radius:14px;aspect-ratio:9/5;width:min(420px,80vw)}.p-tarjeta .in{height:100%;display:grid;grid-template-columns:1fr 39cqw;column-gap:4cqw;padding:5cqw;text-align:left;align-content:center;justify-items:start}.p-tarjeta .nom{font-size:8.6cqw;align-self:end}.p-tarjeta .que{font-size:4.2cqw;line-height:1.2;grid-column:1;margin-top:2cqw}.p-tarjeta .qr{grid-column:2;grid-row:1/4;width:100%;border-radius:4cqw;align-self:center}.p-tarjeta .num,.p-tarjeta .com{display:none}
+.som{position:absolute;z-index:-1;left:4%;right:-7%;bottom:-20px;height:44px;border-radius:50%;background:rgb(8 10 24/.32);filter:blur(14px)}
+.gros{position:absolute;inset:0;border-radius:18px;background:color-mix(in oklab,var(--c) 62%,#000);transform:translateZ(-14px) translateX(9px)}
+.obj[data-f=puerta] .gros{border-radius:50%}
+.fmt{position:absolute;z-index:3;bottom:16px;left:50%;translate:-50% 0;display:flex;background:#fff;border-radius:99px;padding:4px;width:max-content;max-width:calc(100% - 24px)}
+.fmt button{background:none;min-height:46px;padding:6px 16px;border-radius:99px;font-weight:600}.fmt [aria-pressed=true]{background:var(--c);color:var(--sobre)}
+/* controles */
+.ctl{display:grid;gap:26px;align-content:start}
+.tip{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.tip button{background:#fff;border-radius:16px;min-height:78px;padding:10px 2px 8px;display:grid;justify-items:center;align-content:center;gap:6px;font-weight:600;font-size:14px;transition:background-color .2s,color .2s}
+.tip svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.tip [aria-pressed=true]{background:var(--c);color:var(--sobre)}
+label.c,.c{display:grid;gap:7px;font-weight:600}
+input[type=text],input[type=tel],input[type=url]{width:100%;min-height:52px;border:2px solid var(--linea);border-radius:14px;background:#fff;padding:10px 14px;font-weight:400}
+input:focus{border-color:var(--c);outline:0}
+::placeholder{color:#6b7080}
+.cam{display:grid;gap:16px}
+.col{display:flex;flex-wrap:wrap;gap:10px}
+.col button,.col label{width:46px;height:46px;border-radius:50%;position:relative;overflow:hidden;cursor:pointer}
+.col [aria-pressed=true]{box-shadow:0 0 0 3px var(--fondo),0 0 0 6px var(--tinta)}
+.col label{background:conic-gradient(#e5383b,#f7b801,#2a9d4a,#1d7bd6,#7b2cbf,#e5383b)}.col input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.col label:focus-within{outline:3px solid var(--tinta);outline-offset:3px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:#fff;border-radius:99px;padding:4px}.seg button{background:none;border-radius:99px;min-height:46px;font-weight:600}.seg [aria-pressed=true]{background:var(--c);color:var(--sobre)}
+.mesas{display:flex;align-items:center;justify-content:space-between;gap:14px;background:#fff;border-radius:16px;padding:10px 10px 10px 18px;font-weight:600}
+.mesas div{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:800;font-variant-numeric:tabular-nums}.mesas div button{width:46px;height:46px;border-radius:50%;background:var(--fondo);font-size:24px;line-height:1}.mesas output{min-width:2ch;text-align:center}
+.acc{display:grid;gap:10px}
+.btn{min-height:56px;border-radius:99px;font-weight:800;font-size:18px;padding:10px 24px;background:var(--c);color:var(--sobre);transition:transform .2s var(--suave),background-color .3s}.btn:active{transform:scale(.98)}.btn.s{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 2px var(--tinta)}
+.nota{font-size:15px;color:var(--gris)}.err{color:#b3261e;font-weight:600}
+/* teléfono */
+.ve{display:grid;gap:30px;padding-block:20px 90px;align-items:center;justify-items:center}
+.ve h2{font-weight:800;font-size:clamp(32px,6vw,52px);line-height:1;letter-spacing:-.02em;max-width:12ch}.ve p{margin-top:14px;max-width:40ch;color:var(--gris);font-size:18px}
+.tel{width:300px;height:610px;border-radius:44px;background:#0b0c10;padding:11px;box-shadow:0 30px 60px rgb(8 10 24/.28)}
+.pan{position:relative;width:100%;height:100%;border-radius:34px;overflow:hidden;background:#fff}
+.pan iframe{border:0;width:390px;height:825px;transform:scale(.7128);transform-origin:0 0}
+.pan .cen{height:100%;display:grid;place-content:center;justify-items:center;text-align:center;gap:14px;padding:24px}.pan .cen svg{width:58px;height:58px;fill:none;stroke:var(--c);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.pan .cen b{font-size:23px;line-height:1.15;overflow-wrap:anywhere}
+.chat{height:100%;background:#ece5dc;display:flex;flex-direction:column}.chat header{background:#0b5d4e;color:#fff;padding:40px 16px 12px;font-weight:600}.chat div{align-self:flex-end;background:#d8f5c9;border-radius:14px 14px 3px 14px;margin:auto 12px 18px 40px;padding:10px 14px;font-size:16px;overflow-wrap:anywhere}
+@media(max-width:480px){.tip{gap:5px}.tip button{font-size:12.5px;border-radius:14px}.esc{padding-bottom:96px}}
+@media(min-width:1000px){.g{grid-template-columns:minmax(0,1.25fr) minmax(360px,.85fr);gap:28px 56px;padding-top:44px}.cabz{grid-column:1/-1;display:flex;justify-content:space-between;align-items:end;gap:40px}.ent{margin:0}.esc{position:sticky;top:20px;height:min(720px,calc(100vh - 40px))}.pieza.p-mesa{width:350px}.ve{grid-template-columns:auto 340px;justify-content:center;gap:110px}}
+#impr{display:none}
+@media print{@page{size:letter;margin:.4in}body{background:#fff}body>*:not(#impr){display:none!important}#impr{display:grid;grid-template-columns:repeat(var(--n),max-content);gap:.18in;justify-content:center}#impr .pieza{break-inside:avoid;print-color-adjust:exact;-webkit-print-color-adjust:exact}#impr .p-mesa{width:3.35in}#impr .p-puerta{width:3.6in}#impr .p-tarjeta{width:3.5in}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
-<div class="card">
-<div class="top">
-<h1>Páginas web para tu negocio</h1>
-<p>Escanea el código y prueba los ejemplos desde tu celular.</p>
+<div class="demo"><div class="w"><a href="../">← Ver todos los ejemplos</a></div></div>
+<main>
+<div class="w g">
+  <div class="cabz"><h1>Su negocio en un código QR</h1><p class="ent">Escriba el nombre, escoja el color y véalo terminado. El cliente apunta con la cámara y entra, sin instalar nada.</p></div>
+  <div class="esc" id="esc"><div class="obj" id="obj"><div class="som"></div><div class="gros"></div><div id="pz"></div></div>
+    <div class="fmt" role="group" aria-label="Formato" id="fmt"><button type="button" data-f="mesa">Mesa</button><button type="button" data-f="puerta">Puerta</button><button type="button" data-f="tarjeta">Tarjeta</button></div></div>
+  <div class="ctl">
+    <div class="tip" id="tip" role="group" aria-label="Qué abre el código"></div>
+    <label class="c">Nombre del negocio<input type="text" id="nom" maxlength="34" value="La Porra Azul"></label>
+    <div class="cam" id="cam"></div>
+    <div class="mesas" id="mesas"><span>Un código por mesa</span><div><button type="button" data-d="-1" aria-label="Menos mesas">−</button><output id="nm">8</output><button type="button" data-d="1" aria-label="Más mesas">+</button></div></div>
+    <div class="c"><span>Color</span><div class="col" id="col"></div></div>
+    <div class="c"><span>Forma</span><div class="seg" id="est" role="group" aria-label="Forma del código"><button type="button" data-e="suave">Suave</button><button type="button" data-e="puntos">Puntos</button><button type="button" data-e="clasico">Clásico</button></div></div>
+    <div class="acc"><button class="btn" id="imp" type="button">Imprimir o guardar PDF</button><button class="btn s" id="png" type="button">Descargar solo el código</button><p class="nota" id="nota" aria-live="polite"></p></div>
+  </div>
 </div>
-<div class="qr">
-<div id="qr" role="img" aria-label="Código QR hacia los ejemplos"></div>
-<b>Escanea con la cámara</b>
-</div>
-<ul>
-<li><i></i>Catálogo con pedido por WhatsApp</li>
-<li><i></i>Citas y reservas</li>
-<li><i></i>Inventario y ventas</li>
-<li><i></i>Página 3D y menú digital</li>
-</ul>
-</div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<section class="w ve"><div class="tel"><div class="pan" id="pan"></div></div><div><h2>Esto ve su cliente al escanear</h2><p id="vtxt"></p></div></section>
+</main>
+<div id="impr" aria-hidden="true"></div>
+<script src="qr.js"></script>
 <script>
-{
-const URL_DEMOS='https://romeloliva2004-oss.github.io/ejemplos/';
-const box=document.getElementById('qr');
-try{new QRCode(box,{text:URL_DEMOS,width:512,height:512,colorDark:'#111111',colorLight:'#ffffff',correctLevel:QRCode.CorrectLevel.M})}
-catch(e){box.innerHTML='<p class="err">No se pudo dibujar el código. Recarga la página.</p>'}
+(() => {
+const BASE = 'https://romeloliva2004-oss.github.io/ejemplos/';
+const $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const I = { menu: '<path d="M7 3v7a3 3 0 0 0 3 3v8M4.5 3v6M13 3v0M9.8 3v6M17 21v-7h-2.5C14.5 8 15.5 4 19 3v18"/>', wa: '<path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 10h6M9 13.5h4"/>', wifi: '<path d="M2.5 9a14 14 0 0 1 19 0M6 13a9 9 0 0 1 12 0M9.2 16.7a4 4 0 0 1 5.6 0"/><path d="M12 20h.01"/>', res: '<path d="M12 3l2.7 5.7 6.1.8-4.5 4.3 1.2 6.2L12 17l-5.5 3 1.2-6.2L3.2 9.5l6.1-.8z"/>', ig: '<rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/>' };
+const T = {
+  menu: { n: 'Menú', q: 'Vea el menú y pida desde aquí', campos: [['url', 'Dirección de la página', 'url', BASE + 'restaurante/']], v: 'Entra directo al menú. El pedido ya sabe de qué mesa viene, y llega escrito al WhatsApp del restaurante.' },
+  wa: { n: 'WhatsApp', q: 'Escríbanos por WhatsApp', campos: [['tel', 'Número de WhatsApp', 'tel', '', 'Ej. 9999-8888'], ['msg', 'Mensaje que ya va escrito', 'text', 'Hola, quiero más información']], v: 'Se abre el chat con el mensaje listo. El cliente solo toca enviar, y usted no tiene que dictar el número.' },
+  wifi: { n: 'Wi-Fi', q: 'Conéctese gratis al Wi-Fi', campos: [['red', 'Nombre de la red', 'text', 'PorraAzul-Clientes'], ['cla', 'Contraseña de la red', 'text', '']], v: 'El teléfono se conecta solo, sin preguntar la clave en la caja. La contraseña no se guarda ni sale de este teléfono o computadora.' },
+  res: { n: 'Reseñas', q: '¿Le gustó? Cuéntelo en Google', campos: [['rurl', 'Link de reseñas de Google', 'url', '', 'https://g.page/r/...']], v: 'Abre la ventana de cinco estrellas de Google. Más reseñas ayudan a que más gente encuentre el negocio en el mapa.' },
+  ig: { n: 'Instagram', q: 'Síganos en Instagram', campos: [['usr', 'Usuario', 'text', 'laporraazul', '@sunegocio']], v: 'Abre el perfil del negocio para que el cliente lo siga ahí mismo.' },
+};
+const COL = ['#1f3fa8', '#c9321c', '#0f6b4f', '#111318', '#7a2e6f', '#e0a100', '#0e7c9b'];
+const S = { t: 'menu', f: 'mesa', c: COL[0], e: 'suave', n: 8, d: {} };
+Object.values(T).forEach((t) => t.campos.forEach((c) => (S.d[c[0]] = c[3])));
+const lum = (h) => { const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(h.substr(i, 2), 16) / 255; return v <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * g + .0722 * b; };
+const con = (a, b) => { const x = lum(a), y = lum(b); return (Math.max(x, y) + .05) / (Math.min(x, y) + .05); };
+const osc = (h, k) => '#' + [1, 3, 5].map((i) => Math.round(parseInt(h.substr(i, 2), 16) * k).toString(16).padStart(2, '0')).join('');
+const legible = (h) => { let k = 1, x = h; while (con(x, '#ffffff') < 5.5 && k > .1) x = osc(h, (k -= .06)); return x; };
+function texto(mesa) {
+  const d = S.d, w = (s) => s.replace(/([\\;,:"])/g, '\\$1');
+  if (S.t === 'menu') { let u = d.url.trim() || BASE; if (!/^https?:/i.test(u)) u = 'https://' + u; if (mesa && S.n) u += (u.includes('?') ? '&' : '?') + 'mesa=' + mesa; return u; }
+  if (S.t === 'wa') { let n = d.tel.replace(/\D/g, ''); if (n.length === 8) n = '504' + n; return `https://wa.me/${n}?text=${encodeURIComponent(d.msg)}`; }
+  if (S.t === 'wifi') return `WIFI:T:${d.cla ? 'WPA' : 'nopass'};S:${w(d.red)};${d.cla ? `P:${w(d.cla)};` : ''};`;
+  if (S.t === 'res') return d.rurl.trim() || 'https://www.google.com/maps';
+  return 'https://instagram.com/' + (d.usr.trim().replace(/^@/, '') || 'instagram');
 }
+const dib = (m) => QR.svg(texto(m), { color: legible(S.c), estilo: S.e, centro: I[S.t] });
+function pieza(m) { const con1 = S.t === 'menu' && S.n > 0; return `<div class="pieza p-${S.f}"><div class="in"><div class="nom">${esc($('nom').value.trim() || 'Su negocio')}</div><div class="que">${T[S.t].q}</div><div class="qr">${dib(m)}</div>${con1 ? `<div class="num">Mesa ${m}</div>` : ''}<div class="com">Abra la cámara y apunte al código</div></div></div>`; }
+function pinta() {
+  const r = document.documentElement.style; r.setProperty('--c', S.c); r.setProperty('--sobre', con(S.c, '#ffffff') >= 4 ? '#fff' : '#14120c');
+  document.querySelector('meta[name=theme-color]').content = S.c;
+  try { $('pz').innerHTML = pieza(4); $('nota').textContent = S.t === 'wa' && S.d.tel.replace(/\D/g, '').length < 8 ? 'Escriba el número para que el código funcione.' : S.t === 'res' && !S.d.rurl ? 'Pegue el link de reseñas para que el código funcione.' : ''; }
+  catch { $('nota').innerHTML = '<span class="err">El texto es muy largo para un código QR. Acórtelo un poco.</span>'; }
+  $('obj').dataset.f = S.f; $('mesas').style.display = S.t === 'menu' ? '' : 'none'; $('nm').textContent = S.n;
+  document.querySelectorAll('[data-t]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.t === S.t)); document.querySelectorAll('[data-f]').forEach((b) => b.id !== 'obj' && b.setAttribute('aria-pressed', b.dataset.f === S.f)); document.querySelectorAll('[data-e]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.e === S.e)); document.querySelectorAll('[data-c]').forEach((b) => b.setAttribute('aria-pressed', b.dataset.c === S.c));
+}
+let marco = '';
+function telefono() {
+  const u = texto(4), ico = (i) => `<svg viewBox="0 0 24 24">${I[i]}</svg>`; $('vtxt').textContent = T[S.t].v; let h;
+  if (S.t === 'menu' && u.startsWith(BASE)) h = `<iframe title="La página que se abre" loading="lazy" src="../${esc(u.slice(BASE.length))}"></iframe>`;
+  else if (S.t === 'menu') h = `<div class="cen">${ico('menu')}<b>${esc(u.replace(/^https?:\/\//, ''))}</b><span>Se abre la página del negocio</span></div>`;
+  else if (S.t === 'wa') h = `<div class="chat"><header>${esc($('nom').value)}</header><div>${esc(S.d.msg)}</div></div>`;
+  else if (S.t === 'wifi') h = `<div class="cen">${ico('wifi')}<b>¿Conectarse a “${esc(S.d.red)}”?</b><span>El teléfono pone la clave solo</span></div>`;
+  else if (S.t === 'res') h = `<div class="cen"><div style="display:flex">${'<svg viewBox="0 0 24 24" style="width:38px;height:38px;fill:#f5b301;stroke:none">' .concat(I.res, '</svg>').repeat(5)}</div><b>${esc($('nom').value)}</b><span>Califique su visita</span></div>`;
+  else h = `<div class="cen">${ico('ig')}<b>@${esc(S.d.usr.replace(/^@/, ''))}</b><span>Se abre el perfil en Instagram</span></div>`;
+  if (h !== marco) { marco = h; $('pan').innerHTML = h; }
+}
+let tt; const luego = () => { clearTimeout(tt); tt = setTimeout(telefono, 500); };
+const campos = () => { $('cam').innerHTML = T[S.t].campos.map(([k, n, ty, , ph]) => `<label class="c">${n}<input type="${ty}" data-k="${k}" value="${esc(S.d[k])}" placeholder="${ph || ''}" autocomplete="off" ${ty === 'url' ? 'inputmode="url"' : ''} maxlength="${ty === 'url' ? 220 : 90}"></label>`).join(''); };
+$('tip').innerHTML = Object.entries(T).map(([k, t]) => `<button type="button" data-t="${k}"><svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>${t.n}</button>`).join('');
+$('col').innerHTML = COL.map((c) => `<button type="button" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('') + '<label title="Otro color"><input type="color" id="otro" value="#1f3fa8" aria-label="Escoger otro color"></label>';
+$('tip').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) { S.t = b.dataset.t; campos(); pinta(); telefono(); } };
+$('fmt').onclick = (e) => { const b = e.target.closest('[data-f]'); if (b) { S.f = b.dataset.f; pinta(); } };
+$('est').onclick = (e) => { const b = e.target.closest('[data-e]'); if (b) { S.e = b.dataset.e; pinta(); } };
+$('col').onclick = (e) => { const b = e.target.closest('[data-c]'); if (b) { S.c = b.dataset.c; pinta(); } };
+$('otro').oninput = (e) => { S.c = e.target.value; pinta(); };
+$('nom').oninput = () => { pinta(); luego(); };
+$('cam').oninput = (e) => { S.d[e.target.dataset.k] = e.target.value; pinta(); luego(); };
+$('mesas').onclick = (e) => { const b = e.target.closest('[data-d]'); if (b) { S.n = Math.max(0, Math.min(60, S.n + +b.dataset.d)); pinta(); } };
+$('imp').onclick = () => { const n = S.t === 'menu' && S.n ? S.n : S.f === 'tarjeta' ? 8 : S.f === 'mesa' ? 4 : 2; $('impr').style.setProperty('--n', S.f === 'puerta' ? 2 : 2); $('impr').innerHTML = [...Array(n)].map((_, i) => pieza(i + 1)).join(''); print(); };
+$('png').onclick = () => { const s = dib(4), im = new Image(); im.onload = () => { const c = document.createElement('canvas'); c.width = c.height = 1600; c.getContext('2d').drawImage(im, 0, 0, 1600, 1600); c.toBlob((b) => { const a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'qr-' + ($('nom').value.trim().toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g, '-') || 'negocio') + '.png'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 4000); }); }; im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s); };
+if (matchMedia('(hover:hover) and (prefers-reduced-motion:no-preference)').matches) { $('esc').addEventListener('pointermove', (e) => { const r = $('esc').getBoundingClientRect(); $('obj').style.setProperty('--ry', ((e.clientX - r.left) / r.width - .5) * 34 + 'deg'); $('obj').style.setProperty('--rx', (.5 - (e.clientY - r.top) / r.height) * 14 + 'deg'); }); $('esc').addEventListener('pointerleave', () => { $('obj').style.removeProperty('--ry'); $('obj').style.removeProperty('--rx'); }); }
+const suyo = (new URLSearchParams(location.search).get('n') || '').trim().slice(0, 34);
+if (suyo) { const k = suyo.normalize('NFD').replace(/[^a-zA-Z0-9 ]/g, ''); $('nom').value = suyo; S.d.url = BASE + 'restaurante/?n=' + encodeURIComponent(suyo); S.d.red = k.replace(/ /g, '') + '-Clientes'; S.d.usr = k.replace(/ /g, '').toLowerCase(); }
+campos(); pinta(); telefono();
+})();
 </script>
 </body>
 </html>
