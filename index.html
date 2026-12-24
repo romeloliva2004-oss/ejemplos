@@ -41,7 +41,7 @@ h1{display:grid;gap:14px;font-weight:800}
 @keyframes para{from{transform:translateY(110%)}}
 .pared{overflow:clip}
 
-/* Los tres ejemplos grandes */
+/* Los ejemplos grandes */
 .ej{display:grid;overflow:clip;text-decoration:none;position:relative}
 .ej .w{display:grid;gap:34px;padding-top:58px}
 .ej h2{font-size:clamp(38px,6.4vw,84px);font-weight:880;line-height:.96;letter-spacing:-.035em}
@@ -51,7 +51,9 @@ h1{display:grid;gap:14px;font-weight:800}
 .lo{background:#10261c;color:#fff}.lo .ir{background:#ffc62e;color:#10261c}
 .re{background-color:#1f3fa8;color:#fff;background-image:radial-gradient(circle at 12% 22%,#fff 0 1.6px,#0000 2.2px),radial-gradient(circle at 68% 61%,#ffffffd9 0 2.2px,#0000 2.8px),radial-gradient(circle at 41% 86%,#ffffffb0 0 1.2px,#0000 1.8px),radial-gradient(circle at 88% 14%,#ffffffc0 0 1.4px,#0000 2px);background-size:97px 89px,131px 149px,73px 67px,163px 113px}.re .ir{background:#fff;color:#101c4a}.re .tx{background:radial-gradient(closest-side,#1f3fa8 70%,#0000);margin:-24px;padding:24px}
 .qr{background:var(--sol);color:#2b1a00}.qr .ir{background:#2b1a00;color:#fff}.qr :focus-visible{outline-color:#2b1a00}
-@media(min-width:900px){.ej .w{grid-template-columns:1.25fr 1fr;align-items:center;gap:60px;min-height:660px;padding-top:0}.ej .tel{align-self:end;width:min(360px,100%);margin-top:70px}.re .w{grid-template-columns:1fr 1.25fr}.re .tel{order:-1}}
+.ti{background:#ef85a9;color:#3a0a22}.ti .ir{background:#3a0a22;color:#fff}.ti h2{font-size:clamp(36px,5.4vw,70px)}.ti :focus-visible{outline-color:#3a0a22}
+.ma{background:#dcebdc;color:#0c3b2c}.ma .ir{background:#c5281c;color:#fff}.ma :focus-visible{outline-color:#0c3b2c}
+@media(min-width:900px){.ej .w{grid-template-columns:1.25fr 1fr;align-items:center;gap:60px;min-height:660px;padding-top:0}.ej .tel{align-self:end;width:min(360px,100%);margin-top:70px}.re .w,.qr .w{grid-template-columns:1fr 1.25fr}.re .tel,.qr .tel{order:-1}}
 @supports(animation-timeline:view()){@media(prefers-reduced-motion:no-preference){.tel{animation:sube linear both;animation-timeline:view();animation-range:entry 0% entry 95%}@keyframes sube{from{transform:translateY(140px) rotate(3deg)}}}}
 
 /* Más */
@@ -70,9 +72,10 @@ h1{display:grid;gap:14px;font-weight:800}
 <main>
 <section class="ej lo"><div class="w"><div class="tx"><h2>Venda lotes y casas</h2><p>La cámara baja del cielo, el cliente escoge su lote y ve su casa levantarse ahí mismo. Al final le sale la cuota.</p><a class="ir" data-n href="residencial/">Recorrer la residencial <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div><a class="tel" data-n href="residencial/" tabindex="-1" aria-hidden="true"><img src="img/residencial.jpg" alt="" width="640" height="1050"></a></div></section>
 <section class="ej re"><div class="w"><div class="tx"><h2>Reciba pedidos en su restaurante</h2><p>El cliente ve el menú, arma su pedido o aparta mesa, y a usted le llega escrito por WhatsApp.</p><a class="ir" data-n href="restaurante/">Abrir el restaurante <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div><a class="tel" data-n href="restaurante/" tabindex="-1" aria-hidden="true"><img src="img/restaurante.jpg" alt="" width="640" height="1050" loading="lazy"></a></div></section>
+<section class="ej ti"><div class="w"><div class="tx"><h2>Venda ropa sin contestar “¿qué tallas hay?”</h2><p>La clienta arma su conjunto, ve solo lo que hay en su talla y manda el pedido completo por WhatsApp.</p><a class="ir" data-n href="tienda/">Entrar a la tienda <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div><a class="tel" data-n href="tienda/" tabindex="-1" aria-hidden="true"><img src="img/tienda.jpg" alt="" width="640" height="1050" loading="lazy"></a></div></section>
 <section class="ej qr"><div class="w"><div class="tx"><h2>Ponga su código QR</h2><p>Para el menú, su WhatsApp, el Wi-Fi o sus reseñas. Con sus colores y listo para imprimir, uno por mesa.</p><a class="ir" data-n href="qr/">Hacer un código <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div><a class="tel" data-n href="qr/" tabindex="-1" aria-hidden="true"><img src="img/qr.jpg" alt="" width="640" height="1050" loading="lazy"></a></div></section>
+<section class="ej ma"><div class="w"><div class="tx"><h2>Aparezca en Google Maps</h2><p>Con fotos, horario, teléfono y reseñas, para que lleguen sin preguntar la dirección. Así se ve Mini Price, en San Marcos de Colón.</p><a class="ir" href="https://maps.app.goo.gl/9xxD8BzAmS9dNBt59" target="_blank" rel="noopener">Verlo en Google Maps <svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></div><a class="tel" href="qr/?ej=miniprice" tabindex="-1" aria-hidden="true"><img src="img/maps.jpg" alt="" width="640" height="1050" loading="lazy"></a></div></section>
 <section class="mas"><div class="w"><h2>También puede probar</h2><ul>
-  <li><a href="negocio/#catalogo"><b>Tienda</b><span>Catálogo con carrito y pedido por WhatsApp</span><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
   <li><a href="negocio/#citas"><b>Barbería o salón</b><span>Citas por hora y agenda del dueño</span><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
   <li><a href="negocio/#ventas"><b>Panel del dueño</b><span>Ventas, ganancia e inventario</span><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
   <li><a href="cafe/"><b>Café en 3D</b><span>Una taza que gira al bajar la página</span><svg viewBox="0 0 24 24"><path d="M4 12h16M13 5l7 7-7 7"/></svg></a></li>
