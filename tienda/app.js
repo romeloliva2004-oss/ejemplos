@@ -66,8 +66,9 @@ const LADO = { blusas: 'a', pantalones: 'b', shorts: 'b' };
 const suya = (p) => { if (!mi || p.num) return null; if (LADO[p.g]) return mi[LADO[p.g]]; return TALLAS[Math.max(TALLAS.indexOf(mi.a), TALLAS.indexOf(mi.b))]; };
 const leq = (p) => { const t = suya(p); return !t || p.v.some((v) => hay(v, t)); };
 const botones = (caja) => { caja.innerHTML = TALLAS.map((t) => `<button type="button" data-t="${t}" aria-pressed="${!!mi && mi.a === t && mi.b === t}">${t}</button>`).join(''); };
-function ponTalla(a, b = a) { mi = a ? { a, b } : null; guarda.set('talla', mi); mudar(() => { catalogo(); conjunto(); }); }
-function mudar(f) { if (quieto || !document.startViewTransition || document.hidden) return f(); document.startViewTransition(f); }
+function ponTalla(a, b = a) { mi = a ? { a, b } : null; guarda.set('talla', mi); conjunto(); mudar(catalogo); }
+/* Fundido propio y no startViewTransition: esa bloquea los toques mientras anima */
+function mudar(f) { f(); if (!quieto) $('rejilla').animate([{ opacity: .3 }, { opacity: 1 }], { duration: 280, easing: 'ease-out' }); }
 
 /* ---------- Carrito ---------- */
 let carro = guarda.get('carro', []).filter((l) => por(l.id)?.v[l.c]);
