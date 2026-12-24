@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es-HN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bugambilia · Ropa para mujer en Choluteca</title>
+<meta name="description" content="Arme su conjunto pasando las hojas, vea solo lo que hay en su talla y pida por WhatsApp.">
+<meta name="theme-color" content="#ff7fa8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Bugambilia · Ropa para mujer">
+<meta property="og:description" content="Arme su conjunto, vea lo que hay en su talla y pida por WhatsApp.">
+<meta property="og:image" content="https://romeloliva2004-oss.github.io/ejemplos/og/tienda.jpg">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..800&family=Yeseva+One&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="flor" viewBox="0 0 100 100"><g fill="currentColor"><path id="pe" d="M50 48C34 40 27 24 35 12c5-7 11-7 15-10 4 3 10 3 15 10 8 12 1 28-15 36z"/><use href="#pe" transform="rotate(120 50 52)"/><use href="#pe" transform="rotate(240 50 52)"/></g><g fill="#fff"><circle cx="50" cy="44" r="4.4"/><circle cx="43" cy="56" r="4.4"/><circle cx="57" cy="56" r="4.4"/></g></symbol>
+<symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-izq" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+<symbol id="i-der" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="i-car" viewBox="0 0 24 24"><path d="M5 8h14l1 12H4zM8.5 10.5V7a3.5 3.5 0 0 1 7 0v3.5"/></symbol>
+</svg>
+
+<div class="demo"><div class="w"><a href="../">← Ver todos los ejemplos</a><span>Negocio de ejemplo</span></div></div>
+
+<section class="probador" id="inicio">
+  <header class="cab w">
+    <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#flor"/></svg><span data-marca>Bugambilia</span></a>
+    <nav aria-label="Principal"><a href="#ropa">Ropa</a><a href="#talla">Su talla</a><a href="#entrega">Entregas</a></nav>
+    <button class="car" type="button" data-carrito aria-label="Abrir el carrito"><svg class="ic" aria-hidden="true"><use href="#i-car"/></svg><b data-cuantos>0</b></button>
+  </header>
+  <div class="mesa w">
+    <h1>Arme su conjunto</h1>
+    <div class="album" id="album">
+      <div class="medio arr" id="arr" role="group" aria-label="Parte de arriba"></div>
+      <div class="medio aba" id="aba" role="group" aria-label="Parte de abajo"></div>
+    </div>
+    <div class="cuenta">
+      <div class="dos" id="dos" aria-live="polite"></div>
+      <div class="tallas" id="h-tallas" role="group" aria-label="Su talla"></div>
+      <button class="btn grande" id="h-btn" type="button">Escoja su talla</button>
+    </div>
+  </div>
+</section>
+
+<main>
+<section class="ropa" id="ropa">
+  <div class="w enc"><h2>Toda la ropa</h2><p id="hay" aria-live="polite"></p></div>
+  <div class="barra"><div class="w">
+    <div class="cats" id="cats" role="group" aria-label="Tipo de prenda"></div>
+    <div class="mit"><span id="l-mit">Mi talla</span><div class="tallas ch" id="f-tallas" role="group" aria-labelledby="l-mit"></div><a href="#talla">No la sé</a></div>
+  </div></div>
+  <div class="w rejilla" id="rejilla"></div>
+</section>
+
+<section class="medir" id="talla">
+  <div class="w">
+    <div class="cuerpo"><img loading="lazy" alt="Mujer de espaldas con un vestido negro, para mostrar dónde se mide" id="m-foto"><svg viewBox="0 0 200 300" aria-hidden="true" id="m-aros"></svg></div>
+    <div class="cintas">
+      <h2>¿Qué talla es?</h2>
+      <p>Mídase con una cinta y mueva cada marca hasta su número.</p>
+      <div id="cintas"></div>
+    </div>
+    <div class="sale" aria-live="polite"><b id="m-letra">M</b><p id="m-txt"></p><button class="btn" type="button" id="m-btn">Ver lo que me queda</button></div>
+  </div>
+</section>
+
+<section class="entrega" id="entrega">
+  <div class="w">
+    <h2>Se lo llevamos a su casa</h2>
+    <dl id="envios"></dl>
+    <p>¿No le quedó? Tiene ocho días para cambiarlo por otra talla o por otra prenda.</p>
+  </div>
+</section>
+</main>
+<footer><div class="w"><span class="marca"><svg aria-hidden="true"><use href="#flor"/></svg><span data-marca>Bugambilia</span></span><p>Tienda, precios y tallas de ejemplo, para mostrar cómo funciona una página así. Fotos de Engin Akyurt en Unsplash.</p></div></footer>
+
+<button class="btn flota" id="flota" type="button" data-carrito><span id="fl-n"></span><span id="fl-t"></span></button>
+<dialog id="d-prenda" aria-labelledby="dp-n"></dialog>
+<dialog id="d-carrito" aria-labelledby="dc-n"></dialog>
+<script src="app.js"></script>
+</body>
+</html>
