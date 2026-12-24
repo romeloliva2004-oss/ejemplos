@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-HN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>La Porra Azul · Comida hondureña al fogón</title>
+<meta name="description" content="Pescado frito con tostones, carne asada y baleadas hechas al fogón. Mira el menú, pide por WhatsApp o reserva tu mesa.">
+<meta name="theme-color" content="#1f3fa8">
+<meta property="og:type" content="website">
+<meta property="og:title" content="La Porra Azul · Comida hondureña al fogón">
+<meta property="og:description" content="Mira el menú, pide por WhatsApp y reserva tu mesa.">
+<meta property="og:image" content="https://romeloliva2004-oss.github.io/ejemplos/og/restaurante.jpg">
+<script>document.documentElement.classList.add('js')</script>
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Shrikhand&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="porra" viewBox="0 0 100 100">
+<path d="M70 38c18-3 24 8 20 22-3 10-10 16-19 17" fill="none" stroke="#101c4a" stroke-width="7" stroke-linecap="round"/>
+<path d="M29 52C16 50 15 38 6 32l9-5c9 4 10 12 19 14z" fill="#2f55cf" stroke="#101c4a" stroke-width="3.5" stroke-linejoin="round"/>
+<path d="M32 30h38l7 56a5 5 0 0 1-5 6H30a5 5 0 0 1-5-6z" fill="#2f55cf" stroke="#101c4a" stroke-width="3.5"/>
+<path d="M30 30c2-11 11-15 21-15s19 4 21 15z" fill="#2f55cf" stroke="#101c4a" stroke-width="3.5" stroke-linejoin="round"/>
+<circle cx="51" cy="10" r="5.5" fill="#101c4a"/><path d="M28 30h46" stroke="#101c4a" stroke-width="5.5" stroke-linecap="round"/>
+<g fill="#fff"><circle cx="40" cy="42" r="2"/><circle cx="55" cy="38" r="1.4"/><circle cx="64" cy="48" r="2.2"/><circle cx="48" cy="54" r="1.7"/><circle cx="36" cy="62" r="1.5"/><circle cx="60" cy="63" r="1.6"/><circle cx="43" cy="73" r="2.3"/><circle cx="67" cy="76" r="1.8"/><circle cx="55" cy="83" r="1.5"/><circle cx="34" cy="83" r="1.6"/><circle cx="44" cy="23" r="1.4"/><circle cx="59" cy="24" r="1.7"/><circle cx="22" cy="42" r="1.3"/></g>
+</symbol>
+<symbol id="i-mas" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-menos" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-izq" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+<symbol id="i-der" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="demo"><div class="w"><a href="../">← Ver todos los ejemplos</a><span>Negocio de ejemplo</span></div></div>
+
+<section class="portada motas" id="inicio" aria-roledescription="carrusel" aria-label="Platos de la casa">
+  <div class="cab w">
+    <a class="marca" href="#inicio"><svg aria-hidden="true"><use href="#porra"/></svg><span data-marca>La Porra Azul</span></a>
+    <nav aria-label="Principal"><a href="#menu">Menú</a><a href="#reservar">Reservar mesa</a><a href="#llegar">Cómo llegar</a></nav>
+  </div>
+  <div class="rueda" id="rueda"></div>
+  <div class="info w">
+    <div class="arriba">
+      <h1>Comida hondureña hecha al fogón, en Choluteca</h1>
+      <div class="estado" id="estado"><i></i><span></span></div>
+    </div>
+    <div class="abajo">
+      <div aria-live="polite" id="pl">
+        <h2 class="pl-n rot" id="pl-n"></h2>
+        <p class="pl-d" id="pl-d"></p>
+      </div>
+      <div class="pl-c"><span class="pl-p" id="pl-p"></span><button class="btn btn-m" id="pl-b" type="button">Agregar al pedido</button></div>
+      <div class="giro"><button type="button" id="ant" aria-label="Plato anterior"><svg><use href="#i-izq"/></svg></button><span id="num"></span><button type="button" id="sig" aria-label="Plato siguiente"><svg><use href="#i-der"/></svg></button></div>
+    </div>
+  </div>
+</section>
+
+<div class="barra claro"><div class="w"><nav class="cats" id="cats" aria-label="Categorías del menú"></nav><button class="btn btn-a ver" id="ver" type="button">Ver pedido</button></div></div>
+<main>
+<div class="claro"><div class="menu w" id="menu"></div></div>
+
+<section class="fogon" id="fogon">
+  <picture><source media="(min-width:900px)" srcset="https://images.unsplash.com/photo-1558030089-02acba3c214e?auto=format&q=68&w=1800&fit=crop"><img loading="lazy" alt="Un corte de carne sellándose junto a las llamas del fogón" src="https://images.unsplash.com/photo-1558030089-02acba3c214e?auto=format&q=62&w=900&h=1200&fit=crop&crop=focalpoint&fp-x=.6&fp-y=.5"></picture>
+  <canvas id="brasas" aria-hidden="true"></canvas>
+  <div class="w">
+    <h2 class="rot rev">Leña de nance y paciencia</h2>
+    <p class="rev">El fogón se prende a las cinco de la mañana. Las tortillas salen del comal cuando usted las pide y la carne se asa a la vista, no en la cocina de atrás.</p>
+    <div class="rev"><a class="btn btn-m" href="#fogon-menu">Ver lo que sale del fogón</a></div>
+  </div>
+</section>
+
+<section class="res motas" id="reservar">
+  <div class="w">
+    <div class="cab2"><h2 class="rot">Escoja su mesa</h2><p>Toque el plano para apartar justo la mesa que quiere. Le confirmamos por WhatsApp.</p></div>
+    <div class="g">
+      <div>
+        <div class="campo"><span id="l-dia">Día</span><div class="op" id="dias" role="group" aria-labelledby="l-dia"></div></div>
+        <div class="campo"><span id="l-hora">Hora</span><div class="op env" id="horas" role="group" aria-labelledby="l-hora"></div></div>
+        <div class="campo"><span id="l-per">Personas</span><div class="op" id="pers" role="group" aria-labelledby="l-per"></div></div>
+        <div class="campo" style="margin:0"><label for="rnom">A nombre de</label><input id="rnom" autocomplete="name" placeholder="Su nombre"></div>
+      </div>
+      <div>
+        <div class="plano" id="plano">
+          <div class="zona z-fogon">Fogón</div><div class="zona z-patio">Patio</div><div class="zona z-salon">Salón</div><div class="puerta" title="Entrada"></div>
+        </div>
+        <div class="leyenda"><span><i></i>Libre</span><span><i class="t"></i>La suya</span><span><i class="o"></i>Ocupada o muy pequeña</span></div>
+        <div class="resumen"><b id="rtxt" aria-live="polite"></b><a class="btn btn-m" id="rbtn" target="_blank" rel="noopener">Reservar por WhatsApp</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lleg w claro" id="llegar">
+  <div><h2 class="rot">Aquí estamos</h2><p>Barrio El Centro, Choluteca. A media cuadra del parque, portón azul. Hay parqueo para clientes.</p><a class="btn btn-a" href="https://www.google.com/maps/search/?api=1&query=Choluteca%2C%20Honduras" target="_blank" rel="noopener">Abrir en el mapa</a></div>
+  <div><h2 class="rot">Horario</h2><table class="hor" id="hor"></table></div>
+</section>
+</main>
+<footer><div class="w"><span class="marca"><svg aria-hidden="true"><use href="#porra"/></svg><span data-marca>La Porra Azul</span></span><p>Restaurante, precios y reservas de ejemplo, para mostrar cómo funciona una página así. Fotos de Unsplash.</p></div></footer>
+
+<button class="btn flota" id="flota" type="button"><span id="fl-n"></span><span id="fl-t"></span></button>
+
+<dialog id="d-plato" aria-labelledby="dp-n"></dialog>
+<dialog id="d-pedido" aria-labelledby="dq-n"></dialog>
+<script src="app.js"></script>
+</body>
+</html>
