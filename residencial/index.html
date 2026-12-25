@@ -3,55 +3,64 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Altos del Nance · Lotes residenciales en 3D</title>
-<meta name="description" content="Recorra la residencial en 3D, escoja su lote, vea sus medidas y pruebe tres diseños de casa en vivo.">
-<meta name="theme-color" content="#5b83b8">
+<title>Altos del Nance · Lotes y casas</title>
+<meta name="description" content="Baje desde el cielo hasta su lote, vea cuánto mide y mire cómo se levanta su casa.">
+<meta name="theme-color" content="#10261c">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Altos del Nance · Lotes residenciales en 3D">
-<meta property="og:description" content="Escoja su lote, vea cuánto mide y levante su casa en vivo.">
+<meta property="og:title" content="Altos del Nance · Lotes y casas">
+<meta property="og:description" content="Escoja su lote, vea cuánto mide y mire cómo se levanta su casa.">
 <meta property="og:image" content="https://romeloliva2004-oss.github.io/ejemplos/og/residencial.jpg">
+<link rel="preload" as="image" type="image/avif" href="fotos/aire.avif">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap" rel="stylesheet">
-<link rel="modulepreload" href="https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js" crossorigin>
-<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
 <link rel="stylesheet" href="estilo.css">
 </head>
 <body>
-<canvas id="c" aria-label="Maqueta en 3D de la residencial"></canvas>
-<div id="eti" aria-hidden="true"></div>
-<div id="carga"><span>Preparando el terreno</span></div>
-
 <header class="top"><a href="../">← Ejemplos</a><a class="cot" href="#cuentas">Cotizar</a></header>
-
-<main id="rec">
-<section class="e e0" id="inicio">
-  <h1><span>Altos</span> <span>del</span> <span class="an">Nance</span></h1>
-  <div class="baja"><p>Lotes de 300 metros con vista al golfo. Recórralos desde aquí y vea su casa antes de construirla.</p><a class="btn" href="#plano">Bajar al terreno</a></div>
-</section>
-<section class="e" id="plano"><div class="panel">
-  <h2>Escoja su lote</h2>
-  <ul class="ley" id="ley"></ul>
-  <div class="esc" id="esc" aria-live="polite"></div>
-</div></section>
-<section class="e" id="lote"><div class="panel">
-  <div class="tit"><h2 id="l-n"></h2><div class="flechas"><button type="button" id="l-a" aria-label="Lote libre anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="l-s" aria-label="Lote libre siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
-  <dl class="med" id="med"></dl>
-  <a class="btn" href="#casa">Ver una casa aquí</a>
-</div></section>
-<section class="e larga" id="casa"><div class="panel">
-  <div class="tabs" id="tabs" role="group" aria-label="Diseños de casa"></div>
-  <p id="c-d"></p>
-  <ul class="dat" id="c-x"></ul>
-  <div class="ctr">
-    <button type="button" class="tog" id="dentro" aria-pressed="false">Ver por dentro</button>
-    <div class="seg" id="hora" role="group" aria-label="Hora del día"><button type="button" data-h="dia" aria-pressed="false">Día</button><button type="button" data-h="tarde" aria-pressed="true">Tarde</button><button type="button" data-h="noche" aria-pressed="false">Noche</button></div>
+<main>
+<div class="viaje" id="viaje">
+  <i class="ancla" id="plano"></i><i class="ancla" id="lote"></i><i class="ancla" id="casa"></i>
+  <div class="fijo">
+    <div class="vista" id="vista">
+      <div class="marco" id="marco">
+        <picture><source type="image/avif" srcset="fotos/aire.avif"><img id="a-lejos" src="fotos/aire.jpg" alt="Vista aérea de la residencial, con los lotes, las calles y el golfo al fondo" width="1400" height="1124" fetchpriority="high"></picture>
+        <div class="suelo" id="a-suelo"><picture><source type="image/avif" srcset="fotos/aire.avif"><img src="fotos/aire.jpg" alt="" width="1400" height="1124"></picture>
+          <svg class="lotes" id="lotes" viewBox="0 0 1400 1124" aria-hidden="true"></svg></div>
+        <picture><source type="image/avif" srcset="fotos/lote.avif"><img id="l-lejos" src="fotos/lote.jpg" alt="" width="1400" height="1124"></picture>
+        <div class="suelo" id="l-suelo"><picture><source type="image/avif" srcset="fotos/lote.avif"><img src="fotos/lote.jpg" alt="Lote vacío de 12 por 25 metros, visto desde la calle" width="1400" height="1124"></picture></div>
+        <svg class="medidas" id="medidas" viewBox="0 0 1400 1124" aria-hidden="true"><path class="area" d="M100 842H1285L992 500H403Z"/><path class="cota" pathLength="1" d="M100 842H1285"/><path class="cota" pathLength="1" d="M1285 842L992 500"/><path class="cota f" pathLength="1" d="M100 842L403 500H992"/></svg>
+        <div id="casas"></div>
+      </div>
+      <div class="eti" id="eti" aria-hidden="true"></div>
+    </div>
+    <div class="titulo" id="inicio">
+      <h1><span>Altos</span> <span>del</span> <span class="an">Nance</span></h1>
+      <div class="baja"><p>Lotes de 300 metros con vista al golfo. Baje, camine el suyo y vea la casa antes de construirla.</p><a class="btn" href="#plano">Bajar al terreno</a></div>
+    </div>
+    <div class="hoja" id="hoja">
+      <section class="paso" data-p="1" aria-label="Plano de lotes">
+        <h2>Escoja su lote</h2>
+        <ul class="ley" id="ley"></ul>
+        <div class="nums" id="nums" role="group" aria-label="Lotes libres"></div>
+        <div class="elegido" id="elegido" aria-live="polite"></div>
+        <a class="btn" href="#lote">Bajar a este lote</a>
+      </section>
+      <section class="paso" data-p="2" aria-label="Medidas del lote">
+        <div class="tit"><h2 id="l-n"></h2><div class="flechas"><button type="button" id="l-a" aria-label="Lote libre anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" id="l-s" aria-label="Lote libre siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
+        <dl class="med" id="med"></dl>
+        <a class="btn" href="#casa">Construir una casa aquí</a>
+      </section>
+      <section class="paso" data-p="3" aria-label="Tipos de casa">
+        <div class="tabs" id="tabs" role="group" aria-label="Tipos de casa"></div>
+        <div class="cual"><h2 id="c-n"></h2><p id="c-d"></p></div>
+        <ul class="dat" id="c-x"></ul>
+        <div class="obra"><div class="obra-t"><label for="avance">Construcción</label><output id="etapa" for="avance"></output></div><input type="range" id="avance" min="0" max="1000" value="0"><button type="button" class="otra" id="otra">Construir de nuevo</button></div>
+        <a class="btn" href="#cuentas">Ver la cuota</a>
+      </section>
+    </div>
   </div>
-  <div class="col" id="col" role="group" aria-label="Color de las paredes"></div>
-  <p class="pista">Arrastre la casa para girarla</p>
-</div></section>
-</main>
-
+</div>
 <section class="cuentas" id="cuentas"><div class="w">
   <div><h2>Haga sus cuentas</h2><p class="ent">Mueva la prima y el plazo. La cuota cambia al instante.</p>
     <div class="que" id="que"></div>
@@ -60,8 +69,9 @@
   </div>
   <div class="res"><span>Cuota mensual</span><strong id="cuota"></strong><dl id="des"></dl><a class="btn" id="wa" target="_blank" rel="noopener">Enviar por WhatsApp</a></div>
 </div></section>
-<section class="inc"><div class="w"><h2>Lo que ya está hecho</h2><ul><li><b>Calles pavimentadas</b>de 8 metros, con acera y alumbrado</li><li><b>Agua y luz</b>hasta el frente de cada lote</li><li><b>Un solo portón</b>con caseta y vigilancia</li><li><b>Parque</b>con piscina, cancha y juegos</li></ul></div></section>
-<footer><div class="w"><b>Altos del Nance</b><p>Residencial de ejemplo. El plano, las casas, los precios y la tasa de interés (11.5 % anual) son inventados para mostrar cómo funciona la página.</p></div></footer>
+<section class="inc"><div class="w"><h2>Lo que ya está hecho</h2><ul><li><b>Calles pavimentadas</b>de 8 metros, con acera y alumbrado</li><li><b>Agua y luz</b>hasta el frente de cada lote</li><li><b>Un solo portón</b>con caseta y vigilancia</li><li><b>Parque</b>con piscina y cancha</li></ul></div></section>
+</main>
+<footer><div class="w"><b>Altos del Nance</b><p>Residencial de ejemplo. Las imágenes están hechas con inteligencia artificial; el plano, las casas, los precios y la tasa de interés (11.5 % anual) son inventados para mostrar cómo funciona la página.</p></div></footer>
 <script type="module" src="app.js"></script>
 </body>
 </html>
