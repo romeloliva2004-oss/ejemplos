@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="es-HN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Punta Carao · Villas frente al golfo</title>
+<meta name="description" content="Escoja sus noches en el calendario, vea qué villas están libres y cuánto cuestan, y consulte por WhatsApp.">
+<meta name="theme-color" content="#2a1026">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Punta Carao · Villas frente al golfo">
+<meta property="og:description" content="Escoja sus noches, vea qué villas están libres y consulte por WhatsApp.">
+<meta property="og:image" content="https://romeloliva2004-oss.github.io/ejemplos/og/villas.jpg">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Belleza&family=Onest:wght@400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header class="top"><a href="../">← Ejemplos</a><a class="ver" href="#fechas">Ver fechas</a></header>
+<main>
+<section class="noche" id="noche" aria-label="Una noche en las villas">
+  <div class="escena">
+    <div class="fotos" id="fotos"><picture><source media="(orientation:portrait)" srcset="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&q=44&w=800&h=1510&fit=crop"><img class="f" src="https://images.unsplash.com/photo-1596178065887-1198b6148b2b?auto=format&q=48&w=1800&h=1140&fit=crop" alt="Estanque entre palmeras con el mar al fondo, a media tarde" fetchpriority="high"></picture></div>
+    <div class="velo"></div>
+    <div class="nombre" id="nombre"><h1 data-marca>Punta Carao</h1><p>Cuatro villas con piscina, frente al golfo</p></div>
+    <div class="pie">
+      <p class="reloj" id="reloj" aria-hidden="true"></p>
+      <ul class="ratos" id="ratos"></ul>
+      <a class="btn" href="#fechas">Ver fechas libres</a>
+      <div class="linea" aria-hidden="true"><i id="linea"></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="fechas" id="fechas"><div class="w">
+  <div class="enc"><div><h2>¿Qué noches quiere?</h2><p id="guia" aria-live="polite"></p></div>
+    <div class="gente"><span id="g-t">Personas</span><button type="button" id="g-m" aria-label="Una persona menos"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button><output id="g-n" aria-labelledby="g-t"></output><button type="button" id="g-p" aria-label="Una persona más"><svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg></button></div></div>
+  <div class="cal"><button type="button" class="fl a" id="m-a" aria-label="Mes anterior"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" class="fl s" id="m-s" aria-label="Mes siguiente"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><div class="meses" id="meses"></div></div>
+  <a class="btn" id="ir" href="#villas" hidden></a>
+  <p class="nota">Debajo de cada día está el precio de la villa libre más barata, en lempiras y con impuestos incluidos.</p>
+</div></section>
+
+<section class="villas" id="villas"><div class="w"><h2 id="v-t"></h2></div><div id="lista"></div></section>
+
+<section class="cuenta" id="cuenta"><div class="w">
+  <div><h2 id="c-t"></h2><dl id="c-f"></dl><ul class="noches" id="c-n"></ul><p class="total"><span>Total</span><strong id="c-s"></strong></p><p class="ant" id="c-a"></p></div>
+  <div class="env"><label for="quien">¿A nombre de quién?</label><input id="quien" maxlength="40" autocomplete="name" enterkeyhint="done" placeholder="Por ejemplo: Karla Mejía"><p class="msg" id="msg"></p><a class="btn" id="wa" target="_blank" rel="noopener">Consultar por WhatsApp</a></div>
+</div></section>
+
+<section class="antes"><div class="w"><h2>Antes de venir</h2><ul>
+  <li><b>Llegada y salida</b>Entra desde las 3:00 p. m. y entrega la llave a las 11:00 a. m.</li>
+  <li><b>Desayuno incluido</b>De 6:30 a 9:30 a. m., para todos los de la villa.</li>
+  <li><b>Niños y mascotas</b>Los menores de 5 años no pagan. Se acepta una mascota pequeña.</li>
+  <li><b>Si cambia de planes</b>Puede mover la fecha sin costo hasta 7 días antes.</li>
+</ul></div></section>
+</main>
+<footer><img loading="lazy" src="https://images.unsplash.com/photo-1596178061452-5c223cdc3a24?auto=format&q=48&w=1600&fit=crop" alt="" width="1800" height="776"><div class="w"><b data-marca>Punta Carao</b><p>Lugar de ejemplo: las villas, los precios y las fechas ocupadas son inventados para mostrar cómo funciona la página. Fotos de Unsplash: The Anam, Alexander Davies, Sanju Pandita, Pepita Martasya, sidath vimukthi y Zane Persaud.</p></div></footer>
+<a class="barra" id="barra" href="#cuenta" hidden><span id="b-t"></span><b>Consultar</b></a>
+<script type="module" src="app.js"></script>
+</body>
+</html>
