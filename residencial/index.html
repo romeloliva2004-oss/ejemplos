@@ -10,11 +10,13 @@
 <meta property="og:title" content="Altos del Nance · Lotes y casas">
 <meta property="og:description" content="Escoja su lote, vea cuánto mide y mire cómo se levanta su casa.">
 <meta property="og:image" content="https://romeloliva2004-oss.github.io/ejemplos/og/residencial.jpg">
-<link rel="preload" as="image" type="image/avif" href="fotos/aire.avif">
+<link rel="preload" as="image" type="image/avif" href="fotos/cielo-alto.avif" media="(max-aspect-ratio: 62/100)">
+<link rel="preload" as="image" type="image/avif" href="fotos/cielo.avif" media="not all and (max-aspect-ratio: 62/100)">
+<link rel="modulepreload" href="motor.js">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="estilo.css">
+<link rel="stylesheet" href="estilo.css?v=2">
 </head>
 <body>
 <header class="top"><a href="../">← Ejemplos</a><a class="cot" href="#cuentas">Cotizar</a></header>
@@ -23,16 +25,15 @@
   <i class="ancla" id="plano"></i><i class="ancla" id="lote"></i><i class="ancla" id="casa"></i>
   <div class="fijo">
     <div class="vista" id="vista">
+      <picture><source type="image/avif" media="(max-aspect-ratio: 62/100)" srcset="fotos/cielo-alto.avif"><source type="image/avif" srcset="fotos/cielo.avif"><source media="(max-aspect-ratio: 62/100)" srcset="fotos/cielo-alto.jpg"><img class="poster" id="poster" src="fotos/cielo.jpg" alt="La residencial vista desde el cielo, entre la montaña y el golfo" fetchpriority="high"></picture>
+      <canvas class="lienzo" id="lienzo" role="img" aria-label="Recorrido desde el cielo hasta el lote, y la casa mientras se construye"></canvas>
       <div class="marco" id="marco">
-        <picture><source type="image/avif" srcset="fotos/aire.avif"><img id="a-lejos" src="fotos/aire.jpg" alt="Vista aérea de la residencial, con los lotes, las calles y el golfo al fondo" width="1400" height="1124" fetchpriority="high"></picture>
-        <div class="suelo" id="a-suelo"><picture><source type="image/avif" srcset="fotos/aire.avif"><img src="fotos/aire.jpg" alt="" width="1400" height="1124"></picture>
-          <svg class="lotes" id="lotes" viewBox="0 0 1400 1124" aria-hidden="true"></svg></div>
-        <picture><source type="image/avif" srcset="fotos/lote.avif"><img id="l-lejos" src="fotos/lote.jpg" alt="" width="1400" height="1124"></picture>
-        <div class="suelo" id="l-suelo"><picture><source type="image/avif" srcset="fotos/lote.avif"><img src="fotos/lote.jpg" alt="Lote vacío de 12 por 25 metros, visto desde la calle" width="1400" height="1124"></picture></div>
+        <div id="fotos"></div>
+        <div class="suelo" id="a-suelo"><svg class="lotes" id="lotes" viewBox="0 0 1400 1124" aria-hidden="true"></svg></div>
         <svg class="medidas" id="medidas" viewBox="0 0 1400 1124" aria-hidden="true"><path class="area" d="M100 842H1285L992 500H403Z"/><path class="cota" pathLength="1" d="M100 842H1285"/><path class="cota" pathLength="1" d="M1285 842L992 500"/><path class="cota f" pathLength="1" d="M100 842L403 500H992"/></svg>
-        <div id="casas"></div>
       </div>
       <div class="eti" id="eti" aria-hidden="true"></div>
+      <button type="button" class="luz" id="luz" hidden aria-label="Ver de noche" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="luna" d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.500 10.500z"/><g class="sol"><circle cx="12" cy="12" r="4.300"/><path d="M12 2.500v2.500M12 19v2.500M2.500 12H5M19 12h2.500M5.300 5.300l1.800 1.800M16.900 16.900l1.800 1.800M18.700 5.300l-1.800 1.800M7.100 16.900l-1.800 1.800"/></g></svg></button>
     </div>
     <div class="titulo" id="inicio">
       <h1><span>Altos</span> <span>del</span> <span class="an">Nance</span></h1>
@@ -72,6 +73,6 @@
 <section class="inc"><div class="w"><h2>Lo que ya está hecho</h2><ul><li><b>Calles pavimentadas</b>de 8 metros, con acera y alumbrado</li><li><b>Agua y luz</b>hasta el frente de cada lote</li><li><b>Un solo portón</b>con caseta y vigilancia</li><li><b>Parque</b>con piscina y cancha</li></ul></div></section>
 </main>
 <footer><div class="w"><b>Altos del Nance</b><p>Residencial de ejemplo. Las imágenes están hechas con inteligencia artificial; el plano, las casas, los precios y la tasa de interés (11.5 % anual) son inventados para mostrar cómo funciona la página.</p></div></footer>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=2"></script>
 </body>
 </html>
